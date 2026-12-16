@@ -3,277 +3,196 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Dashboard — CampusConnect</title>
-<meta name="description" content="CampusConnect Ambassador Dashboard, Live GitHub Readiness Analyzer, and Placement Portal."/>
-<meta property="og:title" content="Dashboard — CampusConnect"/>
-<meta property="og:description" content="Track missions, score GitHub readiness, and manage campus placements."/>
-<link rel="canonical" href="https://campusconnect-xi-five.vercel.app/"/>
-<link rel="preconnect" href="https://api.fontshare.com"/>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+<title>CampusConnect — Ambassador Platform</title>
+<meta name="description" content="CampusConnect Ambassador & Campus Recruitment Platform."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  /* Dark Monochrome HSL Design Tokens — Rebrand from here */
-  --bg: 225 25% 4%;
-  --bg-elev: 225 22% 7%;
-  --surface: 224 20% 10%;
-  --surface-hover: 224 18% 13%;
-  --border: 220 14% 16%;
-  --border-strong: 220 14% 26%;
-  --fg: 210 40% 98%;
-  --fg-muted: 215 16% 62%;
-  --fg-dim: 215 14% 42%;
-  --accent: 0 0% 98%;
-  --accent-fg: 225 25% 5%;
-  --get: 158 64% 46%;
-  --post: 210 92% 62%;
-  --amber: 42 96% 56%;
-  --rose: 0 84% 64%;
-  --violet: 263 85% 68%;
-  --font-sans: 'Satoshi', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --r: 10px;
-  --rl: 14px;
+  --obsidian:#0e0e12;
+  --jet:#000000;
+  --porcelain:#ffffff;
+  --platinum:#f4f4f6;
+  --slate-line:#e2e2e7;
+  --dark-line:#24242b;
+  --ink:#111114;
+  --ink-muted:#62626d;
+  --light-ink:#f5f5f7;
+  --light-muted:#9a9aa6;
+  --crimson:#d5001c;
+  --emerald:#018a4e;
+  --r:4px;
+  --fd:'Space Grotesk',-apple-system,sans-serif;
+  --fb:'Inter',-apple-system,sans-serif;
+  --fm:'JetBrains Mono',monospace;
 }
-
-html{scroll-behavior:smooth;color-scheme:dark}
+html{scroll-behavior:smooth}
 body{
-  background:hsl(var(--bg));
-  color:hsl(var(--fg));
-  font-family:var(--font-sans);
-  min-height:100vh;
-  line-height:1.55;
+  background:var(--porcelain);
+  color:var(--ink);
+  font-family:var(--fb);
+  line-height:1.5;
   -webkit-font-smoothing:antialiased;
 }
-body::before{
-  content:'';position:fixed;inset:0;
-  background-image:radial-gradient(hsla(var(--fg)/.055) 1px,transparent 1px);
-  background-size:24px 24px;pointer-events:none;z-index:0;
-}
-#app{position:relative;z-index:1}
 
-/* Layout Shell: Sidebar | Main | Scroll-Spy TOC */
-.shell{display:grid;grid-template-columns:256px 1fr 220px;min-height:100vh;max-width:1440px;margin:0 auto}
-
-/* Grouped Left Sidebar */
-.sidebar{
-  position:sticky;top:0;height:100vh;overflow-y:auto;
-  border-right:1px solid hsl(var(--border));
-  background:hsla(var(--bg)/.85);backdrop-filter:blur(16px);
-  padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;z-index:80;
+/* Minimal Architectural Header */
+.hdr{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--slate-line);
+  height:68px;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
 }
-.brand{display:flex;align-items:center;justify-content:space-between;padding:4px 6px;cursor:pointer}
-.brand-l{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.08rem;letter-spacing:-.03em}
-.brand-mark{width:26px;height:26px;border-radius:7px;background:hsl(var(--fg));color:hsl(var(--bg));display:grid;place-items:center;font-size:.78rem;font-weight:900}
-.ver-pill{font-family:var(--font-mono);font-size:.66rem;padding:2px 7px;border-radius:999px;border:1px solid hsl(var(--border));color:hsl(var(--fg-muted))}
-
-.cmd-btn{
-  width:100%;display:flex;align-items:center;justify-content:space-between;
-  padding:8px 11px;border-radius:var(--r);
-  background:hsl(var(--bg-elev));border:1px solid hsl(var(--border));
-  color:hsl(var(--fg-muted));font-size:.8rem;font-family:var(--font-sans);cursor:pointer;transition:.16s;
+.wordmark{
+  font-family:var(--fd);font-size:1.05rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--ink);
+  cursor:pointer;white-space:nowrap;
 }
-.cmd-btn:hover{border-color:hsl(var(--border-strong));color:hsl(var(--fg))}
-.kbd{font-family:var(--font-mono);font-size:.66rem;padding:2px 6px;border-radius:5px;background:hsl(var(--surface));border:1px solid hsl(var(--border));color:hsl(var(--fg-muted))}
-
-.nav-group{margin-bottom:10px}
-.nav-group-hdr{
-  width:100%;display:flex;align-items:center;justify-content:space-between;
-  background:none;border:none;color:hsl(var(--fg-dim));
-  font-family:var(--font-sans);font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-  padding:6px 8px;cursor:pointer;
-}
-.nav-group-hdr:hover{color:hsl(var(--fg-muted))}
-.nav-links{display:flex;flex-direction:column;gap:2px}
-.nav-links.collapsed{display:none}
+.hdr-nav{display:flex;align-items:center;gap:22px;overflow-x:auto}
 .nav-link{
-  width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:7px 10px;border-radius:8px;border:1px solid transparent;
-  background:transparent;color:hsl(var(--fg-muted));font-family:var(--font-sans);
-  font-size:.84rem;font-weight:500;cursor:pointer;transition:.15s;text-align:left;
+  background:none;border:none;border-bottom:2px solid transparent;
+  padding:22px 0 20px;font-family:var(--fb);font-size:.82rem;font-weight:600;
+  letter-spacing:.02em;color:var(--ink-muted);cursor:pointer;white-space:nowrap;transition:.18s;
 }
-.nav-link:hover{background:hsl(var(--surface));color:hsl(var(--fg))}
-.nav-link.active{
-  background:hsl(var(--surface-hover));border-color:hsl(var(--border));
-  color:hsl(var(--fg));font-weight:700;box-shadow:inset 2px 0 0 hsl(var(--fg));
+.nav-link:hover{color:var(--ink)}
+.nav-link.on{color:var(--ink);border-bottom-color:var(--ink)}
+
+.hdr-r{display:flex;align-items:center;gap:10px}
+.seg{display:inline-flex;border:1px solid var(--slate-line);border-radius:var(--r);padding:2px;background:var(--platinum)}
+.seg-btn{
+  border:none;background:transparent;padding:5px 11px;border-radius:2px;
+  font-family:var(--fb);font-size:.75rem;font-weight:600;color:var(--ink-muted);cursor:pointer;transition:.16s;
 }
-.nav-badge{font-family:var(--font-mono);font-size:.68rem;padding:1px 6px;border-radius:999px;background:hsl(var(--bg));border:1px solid hsl(var(--border));color:hsl(var(--fg-muted))}
+.seg-btn.on{background:var(--obsidian);color:var(--porcelain)}
 
-.side-footer{border-top:1px solid hsl(var(--border));padding-top:12px;display:flex;flex-direction:column;gap:8px}
-.user-box{display:flex;align-items:center;gap:9px;padding:8px;border-radius:var(--r);background:hsl(var(--bg-elev));border:1px solid hsl(var(--border))}
-.av{width:32px;height:32px;border-radius:50%;background:hsl(var(--surface-hover));border:1px solid hsl(var(--border-strong));display:grid;place-items:center;font-size:.95rem;flex-shrink:0}
-
-/* Top Bar inside Center Column */
-.main-col{min-width:0;display:flex;flex-direction:column}
-.topbar{
-  position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 28px;border-bottom:1px solid hsl(var(--border));
-  background:hsla(var(--bg)/.82);backdrop-filter:blur(14px);flex-wrap:wrap;
-}
-.crumbs{display:flex;align-items:center;gap:6px;font-size:.78rem;color:hsl(var(--fg-muted))}
-.crumbs strong{color:hsl(var(--fg));font-weight:700}
-
-.switcher{display:inline-flex;background:hsl(var(--bg-elev));border:1px solid hsl(var(--border));border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
-.sw-btn{border:none;background:transparent;color:hsl(var(--fg-muted));padding:4px 11px;border-radius:999px;font-family:var(--font-sans);font-size:.74rem;font-weight:700;cursor:pointer;transition:.16s}
-.sw-btn.on{background:hsl(var(--fg));color:hsl(var(--bg))}
-
-.mobile-bar{display:none;align-items:center;gap:8px}
-.icon-btn{background:hsl(var(--bg-elev));border:1px solid hsl(var(--border));color:hsl(var(--fg));padding:6px 10px;border-radius:8px;cursor:pointer;font-size:.85rem}
-
-/* Page Transition (Framer-style Blur + Fade + Move) */
-.page-body{padding:26px 28px 64px;max-width:860px;width:100%;margin:0 auto;animation:pageEnter .32s cubic-bezier(.22,1,.36,1)}
-@keyframes pageEnter{
-  from{opacity:0;filter:blur(6px);transform:translateY(8px)}
-  to{opacity:1;filter:blur(0);transform:translateY(0)}
-}
-
-/* Right-Rail Scroll-Spy Table of Contents */
-.toc-rail{
-  position:sticky;top:0;height:100vh;padding:26px 18px;
-  border-left:1px solid hsl(var(--border));overflow-y:auto;
-}
-.toc-title{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--fg-dim));margin-bottom:12px}
-.toc-list{display:flex;flex-direction:column;gap:4px;border-left:1px solid hsl(var(--border))}
-.toc-link{
-  display:block;padding:4px 12px;margin-left:-1px;border-left:2px solid transparent;
-  font-size:.78rem;color:hsl(var(--fg-muted));text-decoration:none;cursor:pointer;transition:.15s;
-}
-.toc-link:hover{color:hsl(var(--fg))}
-.toc-link.active{color:hsl(var(--fg));font-weight:700;border-left-color:hsl(var(--fg))}
-
-/* Cinematic HLS Hero Stage */
-.hero-stage{
-  position:relative;overflow:hidden;border-radius:var(--rl);
-  border:1px solid hsl(var(--border-strong));background:hsl(var(--bg-elev));
-  padding:26px;margin-bottom:18px;
-}
-.hero-video{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  opacity:.18;pointer-events:none;filter:grayscale(85%) contrast(1.2);
-}
-.hero-ambient{
-  position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(600px circle at 85% 15%,hsla(var(--fg)/.08),transparent 55%),
-             radial-gradient(450px circle at 10% 90%,hsla(var(--violet)/.1),transparent 60%);
-}
-.hero-inner{position:relative;z-index:2}
-
-/* Monochrome Bento Cards */
-.card{
-  background:hsl(var(--bg-elev));border:1px solid hsl(var(--border));
-  border-radius:var(--rl);padding:18px 20px;margin-bottom:14px;
-  box-shadow:inset 0 1px 0 hsla(var(--fg)/.04);transition:border-color .18s;
-}
-.card:hover{border-color:hsl(var(--border-strong))}
-.card-lbl{font-size:.68rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:hsl(var(--fg-dim));margin-bottom:10px}
-
-.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-
-.kpi{background:hsl(var(--surface));border:1px solid hsl(var(--border));border-radius:var(--r);padding:14px 16px}
-.kpi-val{font-size:1.55rem;font-weight:900;letter-spacing:-.03em;line-height:1.1}
-.kpi-lbl{font-size:.73rem;color:hsl(var(--fg-muted));margin-top:4px}
-
-/* Buttons & Inputs */
+/* Buttons — Sharp 4px Architectural Geometry */
 .btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  border-radius:8px;padding:8px 14px;font-family:var(--font-sans);font-size:.82rem;font-weight:700;
-  cursor:pointer;transition:.15s;border:1px solid hsl(var(--border));
-  background:hsl(var(--surface));color:hsl(var(--fg));text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 22px;border-radius:var(--r);
+  font-family:var(--fb);font-size:.82rem;font-weight:600;letter-spacing:.02em;
+  cursor:pointer;transition:all .2s ease;border:1px solid var(--ink);
+  background:transparent;color:var(--ink);text-decoration:none;
 }
-.btn:hover{background:hsl(var(--surface-hover));border-color:hsl(var(--border-strong))}
-.btn-primary{background:hsl(var(--fg));color:hsl(var(--bg));border-color:hsl(var(--fg))}
-.btn-primary:hover{opacity:.9;background:hsl(var(--fg))}
-.btn-sm{padding:5px 10px;font-size:.75rem}
-.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:hover{background:var(--ink);color:var(--porcelain)}
+.btn-dark{background:var(--obsidian);color:var(--porcelain);border-color:var(--obsidian)}
+.btn-dark:hover{background:#25252d;border-color:#25252d}
+.btn-light{background:var(--porcelain);color:var(--ink);border-color:var(--porcelain)}
+.btn-light:hover{background:#e4e4e8;color:var(--ink)}
+.btn-ghost-dark{border-color:rgba(255,255,255,.35);color:var(--porcelain);background:transparent}
+.btn-ghost-dark:hover{background:var(--porcelain);color:var(--ink);border-color:var(--porcelain)}
+.btn-sm{padding:7px 14px;font-size:.76rem}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 
+/* Editorial Bands */
+.band-dark{
+  background:radial-gradient(1100px circle at 82% 20%,#1b1c24 0%,var(--obsidian) 55%,var(--jet) 100%);
+  color:var(--light-ink);
+  padding:72px 32px 64px;
+}
+.band-light{background:var(--porcelain);color:var(--ink);padding:56px 32px}
+.band-platinum{background:var(--platinum);color:var(--ink);padding:56px 32px;border-top:1px solid var(--slate-line);border-bottom:1px solid var(--slate-line)}
+.wrap{max-width:1240px;margin:0 auto}
+
+/* Display Typography */
+.eyebrow{font-family:var(--fm);font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--light-muted);margin-bottom:12px}
+.eyebrow-dark{color:var(--ink-muted)}
+.display{font-family:var(--fd);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin-bottom:16px}
+.h2{font-family:var(--fd);font-size:clamp(1.4rem,2.4vw,2rem);font-weight:700;letter-spacing:-.025em;line-height:1.15}
+.lead{font-size:1rem;color:var(--light-muted);max-width:560px;line-height:1.65}
+
+/* Telemetry Grid & Cards */
+.grid-12{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.c-8{grid-column:span 8}.c-7{grid-column:span 7}.c-6{grid-column:span 6}.c-5{grid-column:span 5}.c-4{grid-column:span 4}.c-12{grid-column:span 12}
+
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--dark-line);margin-top:44px;padding-top:28px;gap:24px}
+.spec-val{font-family:var(--fd);font-size:2.1rem;font-weight:700;letter-spacing:-.03em;line-height:1}
+.spec-lbl{font-size:.74rem;color:var(--light-muted);letter-spacing:.04em;text-transform:uppercase;margin-top:6px}
+
+.tile{
+  background:var(--porcelain);border:1px solid var(--slate-line);border-radius:var(--r);
+  padding:28px;transition:border-color .2s,transform .2s;
+}
+.tile:hover{border-color:var(--ink)}
+.tile-dark{background:#16161c;border:1px solid var(--dark-line);border-radius:var(--r);padding:28px;color:var(--light-ink)}
+
+/* Precision Progress Line */
+.bar-track{height:3px;background:var(--dark-line);width:100%;margin:16px 0 8px;overflow:hidden}
+.bar-fill{height:100%;background:var(--porcelain);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.bar-track-light{height:4px;background:var(--slate-line);width:100%;overflow:hidden}
+.bar-fill-dark{height:100%;background:var(--obsidian);transition:width .8s cubic-bezier(.22,1,.36,1)}
+
+/* Inputs */
 .input{
-  width:100%;background:hsl(var(--bg));border:1px solid hsl(var(--border));
-  border-radius:8px;padding:9px 12px;font-size:.86rem;color:hsl(var(--fg));
-  font-family:var(--font-sans);outline:none;transition:.16s;
+  width:100%;background:var(--porcelain);border:1px solid var(--slate-line);
+  border-radius:var(--r);padding:11px 14px;font-size:.88rem;color:var(--ink);
+  font-family:var(--fb);outline:none;transition:border-color .16s;
 }
-.input:focus{border-color:hsl(var(--fg))}
+.input:focus{border-color:var(--ink)}
+select.input{cursor:pointer}
 
-/* XP Track */
-.xp-track{height:7px;background:hsl(var(--surface));border:1px solid hsl(var(--border));border-radius:999px;overflow:hidden;margin:10px 0 6px}
-.xp-fill{height:100%;background:hsl(var(--fg));border-radius:999px;transition:width .7s ease}
+/* Tables & Lists */
+.row-item{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 0;border-bottom:1px solid var(--slate-line);flex-wrap:wrap;
+}
+.row-item:last-child{border-bottom:none}
+.pill{
+  display:inline-block;font-family:var(--fm);font-size:.7rem;font-weight:600;
+  padding:3px 9px;border-radius:2px;border:1px solid var(--slate-line);
+  text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);
+}
+.pill-ok{color:var(--emerald);border-color:rgba(1,138,78,.3);background:rgba(1,138,78,.06)}
+.pill-alert{color:var(--crimson);border-color:rgba(213,0,28,.3);background:rgba(213,0,28,.05)}
 
-/* Typed Pills & API Endpoint Badges */
-.tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-mono);font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid hsl(var(--border));background:hsl(var(--surface));color:hsl(var(--fg-muted))}
-.tag-get{color:hsl(var(--get));border-color:hsla(var(--get)/.35);background:hsla(var(--get)/.1)}
-.tag-post{color:hsl(var(--post));border-color:hsla(var(--post)/.35);background:hsla(var(--post)/.1)}
-.tag-added{color:hsl(var(--get));border-color:hsla(var(--get)/.35);background:hsla(var(--get)/.1)}
-.tag-improved{color:hsl(var(--post));border-color:hsla(var(--post)/.35);background:hsla(var(--post)/.1)}
-.tag-fixed{color:hsl(var(--amber));border-color:hsla(var(--amber)/.35);background:hsla(var(--amber)/.1)}
+/* Tachometer Gauge */
+.gauge{position:relative;flex-shrink:0}
+.gauge svg{transform:rotate(-90deg)}
+.g-track{fill:none;stroke:var(--slate-line);stroke-width:6}
+.g-fill{fill:none;stroke-width:6;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+.g-center{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fd);font-weight:700}
 
-/* Code & Endpoint Blocks */
-.endpoint-block{border:1px solid hsl(var(--border));border-radius:var(--rl);background:hsl(var(--bg-elev));overflow:hidden;margin-bottom:14px}
-.endpoint-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid hsl(var(--border));background:hsl(var(--surface));flex-wrap:wrap}
-.endpoint-path{font-family:var(--font-mono);font-size:.82rem;color:hsl(var(--fg))}
-.code-pre{font-family:var(--font-mono);font-size:.76rem;line-height:1.65;padding:14px 16px;background:hsl(var(--bg));color:hsl(var(--fg-muted));overflow-x:auto}
-table.param-tbl{width:100%;border-collapse:collapse;font-size:.8rem}
-table.param-tbl th,table.param-tbl td{text-align:left;padding:9px 14px;border-bottom:1px solid hsl(var(--border))}
-table.param-tbl th{color:hsl(var(--fg-dim));font-size:.7rem;text-transform:uppercase;letter-spacing:.06em}
+/* Modal */
+.overlay{
+  position:fixed;inset:0;background:rgba(10,10,14,.76);backdrop-filter:blur(8px);
+  z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;
+}
+.modal{
+  background:var(--porcelain);color:var(--ink);border-radius:var(--r);
+  max-width:560px;width:100%;padding:36px;max-height:92vh;overflow-y:auto;
+  box-shadow:0 32px 80px rgba(0,0,0,.45);animation:rise .24s ease;
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 
-/* Category Cards & Support Links */
-.cat-card{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:16px;border-radius:var(--rl);border:1px solid hsl(var(--border));background:hsl(var(--bg-elev));cursor:pointer;transition:.16s;text-align:left}
-.cat-card:hover{border-color:hsl(var(--fg-muted));transform:translateY(-2px)}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+.role-opt{
+  border:1px solid var(--slate-line);border-radius:var(--r);padding:14px;
+  cursor:pointer;text-align:left;background:var(--porcelain);transition:.15s;
+}
+.role-opt:hover{border-color:var(--ink)}
+.role-opt.sel{border-color:var(--ink);background:var(--platinum);box-shadow:inset 3px 0 0 var(--ink)}
 
-/* Badges, Tasks, Rings */
-.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.badge-item{padding:16px 12px;border-radius:var(--r);border:1px solid hsl(var(--border));background:hsl(var(--surface));text-align:center}
-.badge-item.earned{border-color:hsl(var(--fg-muted));background:hsl(var(--bg-elev))}
-.badge-item.locked{opacity:.38;filter:grayscale(1)}
+/* Footer */
+.ftr{background:var(--jet);color:var(--light-muted);padding:36px 32px;font-size:.78rem}
 
-.ring-wrap{position:relative;flex-shrink:0}
-.ring-svg{transform:rotate(-90deg)}
-.ring-track{fill:none;stroke:hsl(var(--surface-hover));stroke-width:7}
-.ring-fill{fill:none;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
-.ring-center{position:absolute;inset:0;display:grid;place-items:center}
-
-/* Role Cards inside Modal */
-.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.role-card{display:flex;gap:10px;padding:10px 12px;border-radius:var(--r);border:1px solid hsl(var(--border));background:hsl(var(--surface));cursor:pointer;text-align:left;transition:.15s}
-.role-card:hover{border-color:hsl(var(--border-strong))}
-.role-card.sel{border-color:hsl(var(--fg));background:hsl(var(--bg-elev))}
-.av-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
-.av-opt{width:38px;height:38px;border-radius:50%;border:1px solid hsl(var(--border));background:hsl(var(--surface));display:grid;place-items:center;cursor:pointer;margin:0 auto}
-.av-opt.sel{border-color:hsl(var(--fg));background:hsl(var(--surface-hover))}
-
-/* Modals & Command Palette */
-.modal-overlay{position:fixed;inset:0;background:hsla(var(--bg)/.82);backdrop-filter:blur(10px);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px}
-.modal-card{background:hsl(var(--bg-elev));border:1px solid hsl(var(--border-strong));border-radius:var(--rl);padding:24px;max-width:560px;width:100%;max-height:92vh;overflow-y:auto;animation:pageEnter .22s ease}
-.cmd-group-lbl{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--fg-dim));padding:8px 8px 4px}
-.cmd-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
-.cmd-item:hover{background:hsl(var(--surface));border-color:hsl(var(--border))}
-
-#toast-wrap{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;max-width:320px}
-.toast{background:hsl(var(--bg-elev));border:1px solid hsl(var(--border-strong));color:hsl(var(--fg));padding:10px 14px;border-radius:var(--r);font-size:.82rem;font-weight:600;animation:pageEnter .2s ease}
+/* Toast */
+#toast-wrap{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--obsidian);color:var(--porcelain);border:1px solid var(--dark-line);padding:12px 18px;border-radius:var(--r);font-size:.82rem;font-weight:500;box-shadow:0 12px 32px rgba(0,0,0,.3)}
 
 .flex{display:flex}.fca{display:flex;align-items:center}.fb{display:flex;align-items:center;justify-content:space-between}
-.g6{gap:6px}.g8{gap:8px}.g12{gap:12px}.wrap{flex-wrap:wrap}.f1{flex:1}.mn0{min-width:0}
-.mb4{margin-bottom:4px}.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mt8{margin-top:8px}.mt12{margin-top:12px}
-.fs-xs{font-size:.74rem}.fs-sm{font-size:.84rem}.fs-lg{font-size:1.1rem}.fw7{font-weight:700}.fw9{font-weight:900}
-.muted{color:hsl(var(--fg-muted))}.dim{color:hsl(var(--fg-dim))}.mono{font-family:var(--font-mono)}
+.g8{gap:8px}.g12{gap:12px}.g16{gap:16px}.wrap-flex{flex-wrap:wrap}.f1{flex:1}
+.mb8{margin-bottom:8px}.mb12{margin-bottom:12px}.mb16{margin-bottom:16px}.mb24{margin-bottom:24px}.mt16{margin-top:16px}
+.muted{color:var(--ink-muted)}.mono{font-family:var(--fm)}
 
-/* Mobile-First Drawer & Breakpoints */
-.drawer-backdrop{display:none}
-@media(max-width:1100px){
-  .shell{grid-template-columns:240px 1fr}
-  .toc-rail{display:none}
+@media(max-width:900px){
+  .hdr{padding:0 16px;height:auto;min-height:64px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  .band-dark,.band-light,.band-platinum{padding:36px 16px}
+  .c-8,.c-7,.c-6,.c-5,.c-4{grid-column:span 12}
+  .spec-grid,.role-grid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:860px){
-  .shell{grid-template-columns:1fr}
-  .sidebar{position:fixed;left:-280px;top:0;width:268px;transition:left .22s ease}
-  .sidebar.open{left:0}
-  .drawer-backdrop.open{display:block;position:fixed;inset:0;background:hsla(var(--bg)/.72);z-index:75}
-  .mobile-bar{display:flex}
-  .grid-4{grid-template-columns:repeat(2,1fr)}
-  .grid-3,.grid-2,.role-grid{grid-template-columns:1fr}
-  .topbar,.page-body{padding-left:16px;padding-right:16px}
+@media(max-width:560px){
+  .spec-grid,.role-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -283,173 +202,94 @@ table.param-tbl th{color:hsl(var(--fg-dim));font-size:.7rem;text-transform:upper
 <div id="modal-wrap"></div>
 
 <script>
-const STORAGE_KEY = "campusconnect_monochrome_v4";
+const STORAGE_KEY = "campusconnect_porsche_v1";
 
 const LEVELS = [
-  {name:"Rookie",      min:0,    badge:"🌱"},
-  {name:"Rising Star", min:500,  badge:"⭐"},
-  {name:"Campus Pro",  min:1500, badge:"🚀"},
-  {name:"Campus Hero", min:3000, badge:"🏆"},
-  {name:"Legend",      min:5000, badge:"👑"}
+  {tier:"I",  name:"Explorer",        min:0},
+  {tier:"II", name:"Builder",         min:500},
+  {tier:"III",name:"Specialist",      min:1500},
+  {tier:"IV", name:"Lead Ambassador", min:3000},
+  {tier:"V",  name:"Executive",       min:5000}
 ];
 const getLevel = p => [...LEVELS].reverse().find(l => p >= l.min) || LEVELS[0];
 const getNext = p => LEVELS.find(l => l.min > p);
 
 const ROLES = [
-  {id:"ambassador", ico:"🎓", title:"Student / Ambassador", desc:"Missions, GitHub readiness & XP progression"},
-  {id:"recruiter",  ico:"👔", title:"Recruiter",            desc:"Review applicants, shortlists & offers"},
-  {id:"org",        ico:"🏢", title:"Organization",         desc:"Approve submissions & manage cohorts"},
-  {id:"officer",    ico:"📊", title:"Placement Officer",    desc:"Create drives & track campus offers"},
-  {id:"other",      ico:"🌐", title:"Someone Else",         desc:"Guest, Faculty, Mentor or Admin"}
+  {id:"ambassador", title:"Student / Ambassador", desc:"Missions, GitHub telemetry & XP progression"},
+  {id:"recruiter",  title:"Recruiter",            desc:"Candidate pipeline, shortlists & offers"},
+  {id:"org",        title:"Organization",         desc:"Cohort analytics, approvals & missions"},
+  {id:"officer",    title:"Placement Officer",    desc:"Campus drives, criteria & offer tracking"},
+  {id:"other",      title:"Other",                desc:"Faculty, Coordinator or System Admin"}
 ];
 
-const AVATARS = ["🦁","🐯","🦊","🐺","🐻","🦋"];
-const COLLEGES = ["IIT Hyderabad","JNTU Hyderabad","Osmania University","BITS Pilani","VIT Vellore","NIT Warangal","IIIT Hyderabad","Amrita University","Other"];
+const COLLEGES = ["IIT Hyderabad","IIT Delhi","NIT Trichy","BITS Pilani","IIIT Hyderabad","VIT Vellore","Other"];
 
-const PEER_AMBASSADORS = [
-  {id:1,name:"Arjun Sharma", college:"IIT Delhi",    pts:4250,streak:21,ghScore:87},
-  {id:2,name:"Priya Nair",   college:"NIT Trichy",   pts:3890,streak:14,ghScore:79},
-  {id:3,name:"Rahul Gupta",  college:"BITS Pilani",  pts:3200,streak:7, ghScore:72},
-  {id:4,name:"Sneha Roy",    college:"VIT Vellore",  pts:2850,streak:5, ghScore:65}
+const COHORT = [
+  {id:1,name:"Arjun Sharma",college:"IIT Delhi",pts:4250,gh:87},
+  {id:2,name:"Priya Nair",college:"NIT Trichy",pts:3890,gh:79},
+  {id:3,name:"Rahul Gupta",college:"BITS Pilani",pts:3200,gh:72},
+  {id:4,name:"Sneha Roy",college:"VIT Vellore",pts:2850,gh:65}
 ];
 
 const DEFAULT_TASKS = [
-  {id:1,title:"Share CampusConnect on LinkedIn",      pts:150,cat:"Social",   done:false,desc:"Publish a post tagging your campus developer club."},
-  {id:2,title:"Refer 3 college peers",                pts:300,cat:"Referral", done:true, desc:"Onboard 3 students using your ambassador code."},
-  {id:3,title:"Host a Git & GitHub campus workshop",  pts:500,cat:"Event",    done:false,desc:"Run a live 45-minute workshop for 20+ students."},
-  {id:4,title:"Ship a structured profile README",     pts:100,cat:"GitHub",   done:true, desc:"Add bio, project pins, and stack overview to GitHub."},
-  {id:5,title:"Publish a 60s demo walkthrough",       pts:200,cat:"Content",  done:false,desc:"Record a concise video walkthrough of your build."}
+  {id:1,title:"Publish LinkedIn program overview",pts:150,cat:"Outreach",done:false,desc:"Share program insights and tag your campus engineering chapter."},
+  {id:2,title:"Refer three qualified peers",pts:300,cat:"Growth",done:true,desc:"Onboard three students via your institutional referral code."},
+  {id:3,title:"Lead a technical Git workshop",pts:500,cat:"Event",done:false,desc:"Conduct a 45-minute session for 20+ engineering students."},
+  {id:4,title:"Standardize GitHub profile README",pts:100,cat:"Engineering",done:true,desc:"Document architecture stack, bio, and flagship repositories."},
+  {id:5,title:"Submit a 60-second engineering walkthrough",pts:200,cat:"Media",done:false,desc:"Record a concise architecture overview of your flagship build."}
 ];
 
-const DEFAULT_QUESTS = [
-  {id:1,title:"Daily check-in completed",        pts:50, done:true},
-  {id:2,title:"Run Live GitHub Readiness Check", pts:100,done:false,action:"github"},
-  {id:3,title:"Complete any Campus Mission",     pts:75, done:false,action:"tasks"}
-];
-
-const BADGES_CATALOG = [
-  {id:"gh_star",    name:"GitHub Star",     desc:"Score 70+ on GitHub readiness", ico:"⭐",pts:200},
-  {id:"week",       name:"Week Warrior",    desc:"Maintain a 7-day active streak",ico:"🔥",pts:300},
-  {id:"social_pro", name:"Social Pro",      desc:"Complete all Social missions",  ico:"📢",pts:150},
-  {id:"referral",   name:"Referral King",   desc:"Complete all Referral tasks",   ico:"🎯",pts:500},
-  {id:"event_host", name:"Event Host",      desc:"Host a campus session",         ico:"🎤",pts:400},
-  {id:"creator",    name:"Content Creator", desc:"Complete all Content tasks",    ico:"🎬",pts:250},
-  {id:"top10",      name:"Top 10",          desc:"Reach leaderboard top 10",      ico:"🏆",pts:100},
-  {id:"legend",     name:"Legend",          desc:"Reach 5,000 total XP",          ico:"👑",pts:1000}
-];
-
-const CHANGELOG_DATA = [
-  {
-    version:"v3.2.0", date:"Dec 16, 2026",
-    items:[
-      {type:"Added", text:"Global ⌘K Command Palette grouped by Navigation, Roles, API Docs, and Changelog."},
-      {type:"Added", text:"Right-rail Scroll-Spy Table of Contents + API Reference endpoint blocks."},
-      {type:"Improved", text:"Dark Monochrome HSL design system with Satoshi typography and smooth blur transitions."}
-    ]
-  },
-  {
-    version:"v3.1.0", date:"Dec 16, 2026",
-    items:[
-      {type:"Added", text:"Role-aware Login Modal supporting Student, Recruiter, Organization, Officer & Guest."},
-      {type:"Fixed", text:"Persisted ambassador progression and organization approvals cleanly in localStorage."}
-    ]
-  },
-  {
-    version:"v3.0.0", date:"Dec 15, 2026",
-    items:[
-      {type:"Added", text:"Live GitHub Readiness Analyzer powered by api.github.com."},
-      {type:"Improved", text:"Automatic badge unlocking and multi-tier XP level progression."}
-    ]
-  }
+const BADGES = [
+  {id:"gh_ready",name:"Engineering Ready",desc:"Score 70+ on GitHub readiness telemetry",pts:200},
+  {id:"streak_7",name:"7-Day Consistency",desc:"Maintain a seven-day active streak",pts:300},
+  {id:"outreach",name:"Outreach Lead",desc:"Complete all Outreach missions",pts:150},
+  {id:"event",name:"Workshop Host",desc:"Lead an on-campus technical workshop",pts:400},
+  {id:"top10",name:"Top Decile",desc:"Rank within the top 10 cohort leaders",pts:100},
+  {id:"exec",name:"Executive Tier",desc:"Cross 5,000 total progression XP",pts:1000}
 ];
 
 function getDefaultState(){
   return {
-    isLoggedIn: false,
-    userRole: "ambassador",
-    otherRoleLabel: "Guest / Mentor",
-    view: "ambassador",
-    tab: "dashboard",
-    orgTab: "overview",
-    collapsedGroups: {},
-    mobileMenuOpen: false,
-    myName: "Alex Rivera",
-    myEmail: "",
-    myCollege: "IIT Hyderabad",
-    myAvatar: "🦁",
-    myPts: 1850,
-    myStreak: 4,
-    myGhScore: 0,
-    earnedBadges: ["top10"],
-    tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
-    dailyQuests: JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
-    submissions: [
-      {id:"sub1", ambassador:"You", isMe:true, title:"Campus Tech Talk Prep & Poster", pts:150, status:"pending"},
-      {id:"sub2", ambassador:"Priya Nair", isMe:false, title:"NIT Trichy GitHub Bootcamp", pts:250, status:"pending"}
+    isLoggedIn:false,
+    userRole:"ambassador",
+    otherRoleLabel:"Coordinator",
+    view:"ambassador",
+    tab:"dashboard",
+    myName:"Rohan Jain",
+    myEmail:"",
+    myCollege:"IIT Hyderabad",
+    myPts:1850,
+    myStreak:4,
+    myGhScore:0,
+    earnedBadges:["top10"],
+    tasks:JSON.parse(JSON.stringify(DEFAULT_TASKS)),
+    submissions:[
+      {id:"s1",ambassador:"You",isMe:true,title:"Campus Git Architecture Session",pts:150,status:"pending"},
+      {id:"s2",ambassador:"Priya Nair",isMe:false,title:"NIT Trichy Engineering Bootcamp",pts:250,status:"pending"}
     ],
-    applicants: [
-      {id:"ap1", name:"Arjun Sharma", college:"IIT Delhi", cgpa:9.1, skills:"React, Node, Python", gh:87, status:"shortlisted"},
-      {id:"ap2", name:"Priya Nair", college:"NIT Trichy", cgpa:8.8, skills:"Java, Spring, SQL", gh:79, status:"applied"}
+    applicants:[
+      {id:"a1",name:"Arjun Sharma",college:"IIT Delhi",cgpa:9.1,skills:"React, Node, Python",gh:87,status:"shortlisted"},
+      {id:"a2",name:"Priya Nair",college:"NIT Trichy",cgpa:8.8,skills:"Java, Spring, SQL",gh:79,status:"applied"}
     ],
-    drives: [
-      {id:"d1", company:"Microsoft", role:"SDE Intern", lpa:18, minCgpa:8.0, branches:"CSE, IT, ECE", date:"2026-12-22"}
-    ],
-    offers: [
-      {id:"o1", student:"Arjun Sharma", company:"Microsoft", role:"SDE Intern", lpa:18, status:"Issued"}
-    ],
-    ghInput: "",
-    ghLoading: false,
-    ghResult: null,
-    ghError: "",
-    aiText: ""
+    drives:[{id:"d1",company:"Microsoft",role:"Software Engineer Intern",lpa:18,minCgpa:8.0,branches:"CSE, IT, ECE"}],
+    offers:[{id:"o1",student:"Arjun Sharma",company:"Microsoft",role:"Software Engineer Intern",lpa:18,status:"Issued"}],
+    ghInput:"",ghLoading:false,ghResult:null,ghError:""
   };
 }
 
 function loadState(){
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if(!raw) return getDefaultState();
-    const parsed = JSON.parse(raw);
-    return {
-      ...getDefaultState(),
-      ...parsed,
-      view: parsed.isLoggedIn ? (parsed.userRole || "ambassador") : "ambassador",
-      tab: "dashboard",
-      mobileMenuOpen: false,
-      ghLoading: false,
-      ghError: ""
-    };
-  } catch {
-    return getDefaultState();
-  }
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return getDefaultState();
+    const p=JSON.parse(raw);
+    return {...getDefaultState(),...p,view:p.isLoggedIn?(p.userRole||"ambassador"):"ambassador",tab:"dashboard",ghLoading:false,ghError:""};
+  }catch{return getDefaultState();}
 }
 
-let S = loadState();
-function saveState(){
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({...S, ghLoading:false, ghError:"", mobileMenuOpen:false})); } catch {}
-}
-function setState(patch){
-  Object.assign(S, patch);
-  saveState();
-  render();
-}
+let S=loadState();
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({...S,ghLoading:false,ghError:""}));}catch{}}
+function setState(patch){Object.assign(S,patch);saveState();render();}
 
-// Per-Page Dynamic SEO Metadata
-function updateSEO(title, desc){
-  const full = `${title} — CampusConnect`;
-  document.title = full;
-  const setMeta = (sel, attr, val) => {
-    const m = document.querySelector(sel);
-    if(m) m.setAttribute(attr, val);
-  };
-  setMeta('meta[name="description"]', "content", desc);
-  setMeta('meta[property="og:title"]', "content", full);
-  setMeta('meta[property="og:description"]', "content", desc);
-  const path = S.view === "ambassador" ? `#/${S.tab}` : `#/${S.view}`;
-  setMeta('link[rel="canonical"]', "href", window.location.origin + "/" + path);
-}
-
-// DOM Helpers
 function el(tag,attrs,...ch){
   const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attrs||{})){
@@ -459,27 +299,19 @@ function el(tag,attrs,...ch){
     else e.setAttribute(k,v);
   }
   for(const c of ch.flat(Infinity)){
-    if(c==null||c===false)continue;
-    if(typeof c==="object" && !(c instanceof Node))continue;
+    if(c==null||c===false||(typeof c==="object"&&!(c instanceof Node)))continue;
     e.appendChild(typeof c==="string"||typeof c==="number"?document.createTextNode(String(c)):c);
   }
   return e;
 }
-function _process(cls, ch) {
-  let attrs = {className: cls}, children = [];
-  for (let c of ch) {
-    if (c && typeof c === 'object' && !(c instanceof Node) && !Array.isArray(c)) Object.assign(attrs, c);
-    else children.push(c);
-  }
-  return {attrs, children};
+function _proc(cls,ch){
+  let attrs={className:cls},children=[];
+  for(let c of ch){if(c&&typeof c==="object"&&!(c instanceof Node)&&!Array.isArray(c))Object.assign(attrs,c);else children.push(c);}
+  return {attrs,children};
 }
-function div(cls,...ch){ const p=_process(cls,ch); return el("div",p.attrs,...p.children); }
-function span(cls,...ch){ const p=_process(cls,ch); return el("span",p.attrs,...p.children); }
-function btn(cls,label,onClick,disabled){
-  const b=el("button",{className:"btn "+cls,onClick},label);
-  if(disabled)b.disabled=true;
-  return b;
-}
+function div(cls,...ch){const p=_proc(cls,ch);return el("div",p.attrs,...p.children);}
+function span(cls,...ch){const p=_proc(cls,ch);return el("span",p.attrs,...p.children);}
+function btn(cls,label,onClick,disabled){const b=el("button",{className:"btn "+cls,onClick},label);if(disabled)b.disabled=true;return b;}
 function inp(cls,opts){
   const i=el("input",{className:cls,...(opts.placeholder?{placeholder:opts.placeholder}:{})});
   if(opts.value!==undefined)i.value=opts.value;
@@ -490,228 +322,134 @@ function inp(cls,opts){
 }
 
 function toast(msg){
-  const wrap=document.getElementById("toast-wrap");
-  const t=div("toast","✦ "+msg);
-  wrap.appendChild(t);
-  setTimeout(()=>t.remove(),3400);
+  const w=document.getElementById("toast-wrap");
+  const t=div("toast",msg);
+  w.appendChild(t);
+  setTimeout(()=>t.remove(),3200);
 }
 
-function copyText(txt, label="Snippet"){
-  if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
-  toast(`${label} copied to clipboard`);
-}
-
-function checkProgression(prevPts, notify=true){
-  const earnedSet = new Set(S.earnedBadges);
-  const newly = [];
-  const rules = {
-    gh_star:    () => S.myGhScore >= 70,
-    week:       () => S.myStreak >= 7,
-    social_pro: () => { const s=S.tasks.filter(t=>t.cat==="Social"); return s.length>0 && s.every(t=>t.done); },
-    referral:   () => { const r=S.tasks.filter(t=>t.cat==="Referral"); return r.length>0 && r.every(t=>t.done); },
-    event_host: () => S.tasks.some(t=>t.cat==="Event" && t.done),
-    creator:    () => { const c=S.tasks.filter(t=>t.cat==="Content"); return c.length>0 && c.every(t=>t.done); },
-    top10:      () => true,
-    legend:     () => S.myPts >= 5000
+function checkProgression(prevPts,notify=true){
+  const set=new Set(S.earnedBadges),newly=[];
+  const rules={
+    gh_ready:()=>S.myGhScore>=70,
+    streak_7:()=>S.myStreak>=7,
+    outreach:()=>{const s=S.tasks.filter(t=>t.cat==="Outreach");return s.length>0&&s.every(t=>t.done);},
+    event:()=>S.tasks.some(t=>t.cat==="Event"&&t.done),
+    top10:()=>true,
+    exec:()=>S.myPts>=5000
   };
-  for(const b of BADGES_CATALOG){
-    if(!earnedSet.has(b.id) && rules[b.id] && rules[b.id]()){
-      earnedSet.add(b.id); S.myPts += b.pts; newly.push(b);
-    }
-  }
-  S.earnedBadges = Array.from(earnedSet);
-  saveState();
+  for(const b of BADGES){if(!set.has(b.id)&&rules[b.id]&&rules[b.id]()){set.add(b.id);S.myPts+=b.pts;newly.push(b);}}
+  S.earnedBadges=Array.from(set);saveState();
   if(notify){
-    const oldLv = getLevel(prevPts), newLv = getLevel(S.myPts);
-    if(newLv.name !== oldLv.name) toast(`Level Up! Reached ${newLv.badge} ${newLv.name}`);
-    newly.forEach(b => toast(`Badge Unlocked: ${b.ico} ${b.name} (+${b.pts} XP)`));
+    const oldLv=getLevel(prevPts),newLv=getLevel(S.myPts);
+    if(newLv.name!==oldLv.name)toast(`Tier Promoted: ${newLv.tier} — ${newLv.name}`);
+    newly.forEach(b=>toast(`Milestone Unlocked: ${b.name} (+${b.pts} XP)`));
   }
 }
 
-// ═══════════════════════════════════════
-//  GLOBAL COMMAND PALETTE (Grouped ⌘K)
-// ═══════════════════════════════════════
+/* Command Palette (Cmd/Ctrl+K) */
 function showCommandPalette(){
-  const wrap = document.getElementById("modal-wrap");
-  const groups = [
-    {
-      name:"Workspace",
-      items:[
-        {ico:"🏠", label:"Ambassador Dashboard", hint:"Default View", fn:()=>setState({view:"ambassador",tab:"dashboard",mobileMenuOpen:false})},
-        {ico:"⭐", label:"Live GitHub Readiness Analyzer", hint:"GitHub API", fn:()=>setState({view:"ambassador",tab:"github",mobileMenuOpen:false})},
-        {ico:"📋", label:"Campus Missions & Tasks", hint:"XP", fn:()=>setState({view:"ambassador",tab:"tasks",mobileMenuOpen:false})},
-        {ico:"🏆", label:"Cohort Leaderboard", hint:"Ranks", fn:()=>setState({view:"ambassador",tab:"leaderboard",mobileMenuOpen:false})},
-        {ico:"🏅", label:"Badges & Milestones", hint:"Rewards", fn:()=>setState({view:"ambassador",tab:"badges",mobileMenuOpen:false})}
-      ]
-    },
-    {
-      name:"Portals & Roles",
-      items:[
-        {ico:"🏢", label:"Organization View", hint:"Admin", fn:()=>setState({view:"org",mobileMenuOpen:false})},
-        {ico:"👔", label:"Recruiter Pipeline", hint:"Hiring", fn:()=>setState({view:"recruiter",mobileMenuOpen:false})},
-        {ico:"📊", label:"Placement Officer Hub", hint:"Drives", fn:()=>setState({view:"officer",mobileMenuOpen:false})},
-        {ico:"🔐", label:"Switch Account / Login", hint:"Auth", fn:()=>showLoginModal()}
-      ]
-    },
-    {
-      name:"Docs, API & Changelog",
-      items:[
-        {ico:"⚡", label:"API Reference & Endpoints", hint:"GET / POST", fn:()=>setState({view:"ambassador",tab:"api",mobileMenuOpen:false})},
-        {ico:"📝", label:"Changelog & Release Notes", hint:"v3.2.0", fn:()=>setState({view:"ambassador",tab:"changelog",mobileMenuOpen:false})},
-        {ico:"🛟", label:"Support & Resources", hint:"Help", fn:()=>setState({view:"ambassador",tab:"support",mobileMenuOpen:false})}
-      ]
-    }
+  const wrap=document.getElementById("modal-wrap");
+  const cmds=[
+    {label:"Ambassador Dashboard",cat:"Workspace",fn:()=>setState({view:"ambassador",tab:"dashboard"})},
+    {label:"GitHub Readiness Telemetry",cat:"Workspace",fn:()=>setState({view:"ambassador",tab:"github"})},
+    {label:"Missions",cat:"Workspace",fn:()=>setState({view:"ambassador",tab:"tasks"})},
+    {label:"Cohort Rankings",cat:"Workspace",fn:()=>setState({view:"ambassador",tab:"leaderboard"})},
+    {label:"Milestones & Badges",cat:"Workspace",fn:()=>setState({view:"ambassador",tab:"badges"})},
+    {label:"Organization Portal",cat:"Switch View",fn:()=>setState({view:"org"})},
+    {label:"Recruiter Pipeline",cat:"Switch View",fn:()=>setState({view:"recruiter"})},
+    {label:"Placement Officer Hub",cat:"Switch View",fn:()=>setState({view:"officer"})},
+    {label:"Account & Role Settings",cat:"Auth",fn:()=>showLoginModal()}
   ];
-
-  let query = "";
-  const overlay = div("modal-overlay",{onclick:e=>{if(e.target===overlay) wrap.innerHTML="";}});
-  const card = div("modal-card",{style:"padding:16px;max-width:520px"});
-  const searchInp = inp("input",{placeholder:"Search docs, API endpoints, changelog, or roles...",onInput:e=>{query=e.target.value.toLowerCase();draw();}});
-  const listEl = div("",{style:"max-height:340px;overflow-y:auto;margin-top:10px"});
-
+  let q="";
+  const ov=div("overlay",{onclick:e=>{if(e.target===ov)wrap.innerHTML="";}});
+  const card=div("modal",{style:"padding:24px;max-width:500px"});
+  const sInp=inp("input",{placeholder:"Jump to view or switch role...",onInput:e=>{q=e.target.value.toLowerCase();draw();}});
+  const list=div("mt16",{style:"max-height:300px;overflow-y:auto"});
   function draw(){
-    listEl.innerHTML="";
-    let total=0;
-    groups.forEach(g=>{
-      const matches = g.items.filter(i=>i.label.toLowerCase().includes(query) || i.hint.toLowerCase().includes(query) || g.name.toLowerCase().includes(query));
-      if(!matches.length) return;
-      total += matches.length;
-      listEl.appendChild(div("cmd-group-lbl",g.name));
-      matches.forEach(m=>{
-        const row = div("cmd-item",
-          div("fca g8",span("",m.ico),span("fs-sm fw7",m.label)),
-          span("kbd",m.hint)
-        );
-        row.onclick=()=>{ wrap.innerHTML=""; m.fn(); };
-        listEl.appendChild(row);
-      });
+    list.innerHTML="";
+    cmds.filter(c=>c.label.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q)).forEach(c=>{
+      const r=div("row-item",{style:"padding:10px 6px;cursor:pointer"},span("fw7",c.label),span("pill",c.cat));
+      r.onclick=()=>{wrap.innerHTML="";c.fn();};
+      list.appendChild(r);
     });
-    if(!total) listEl.appendChild(div("fs-sm muted",{style:"padding:18px;text-align:center"},"No results found."));
   }
-
-  card.appendChild(div("fb mb8",div("fw7 fs-sm","Global Command Palette"),btn("btn-sm","Esc",()=>wrap.innerHTML="")));
-  card.appendChild(searchInp);
-  card.appendChild(listEl);
-  overlay.appendChild(card);
-  wrap.innerHTML=""; wrap.appendChild(overlay);
-  draw();
-  setTimeout(()=>searchInp.focus(),30);
+  card.appendChild(div("fb mb12",span("mono fs-xs muted","COMMAND NAVIGATION"),btn("btn-sm","ESC",()=>wrap.innerHTML="")));
+  card.appendChild(sInp);card.appendChild(list);ov.appendChild(card);
+  wrap.innerHTML="";wrap.appendChild(ov);draw();setTimeout(()=>sInp.focus(),30);
 }
-
-window.addEventListener("keydown", e => {
-  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==="k"){
-    e.preventDefault(); showCommandPalette();
-  } else if(e.key==="Escape"){
-    const wrap=document.getElementById("modal-wrap");
-    if(wrap && wrap.children.length && S.isLoggedIn) wrap.innerHTML="";
-  }
+window.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();showCommandPalette();}
+  else if(e.key==="Escape"){const w=document.getElementById("modal-wrap");if(w&&w.children.length&&S.isLoggedIn)w.innerHTML="";}
 });
 
-// ═══════════════════════════════════════
-//  LOGIN + ROLE MODAL
-// ═══════════════════════════════════════
+/* Login & Role Modal */
 function showLoginModal(){
-  const wrap = document.getElementById("modal-wrap");
-  let tempRole = S.userRole || "ambassador";
-  let tempName = S.isLoggedIn ? S.myName : "";
-  let tempEmail = S.myEmail || "";
-  let tempCollege = S.myCollege || "IIT Hyderabad";
-  let tempAvatar = S.myAvatar || "🦁";
-  let tempOtherLabel = S.otherRoleLabel || "";
-  let err = "";
-
-  function submit(viaGoogle=false){
-    const name = tempName.trim() || (viaGoogle ? "Alex Rivera" : "");
-    const email = tempEmail.trim() || (viaGoogle ? "alex@campus.edu" : "");
-    if(!name || !email){ err="Enter your name & email (or click Continue with Google)."; draw(); return; }
+  const wrap=document.getElementById("modal-wrap");
+  let tRole=S.userRole||"ambassador",tName=S.isLoggedIn?S.myName:"",tEmail=S.myEmail||"",tCollege=S.myCollege||"IIT Hyderabad",tOther=S.otherRoleLabel||"",err="";
+  function submit(oauth=false){
+    const name=tName.trim()||(oauth?"CampusConnect Member":"");
+    const email=tEmail.trim()||(oauth?"member@campusconnect.app":"");
+    if(!name||!email){err="Full name and email address are required.";draw();return;}
     wrap.innerHTML="";
-    setState({isLoggedIn:true,userRole:tempRole,view:tempRole,tab:"dashboard",myName:name,myEmail:email,myCollege:tempCollege,myAvatar:tempAvatar,otherRoleLabel:tempOtherLabel.trim()||"Guest"});
+    setState({isLoggedIn:true,userRole:tRole,view:tRole,tab:"dashboard",myName:name,myEmail:email,myCollege:tCollege,otherRoleLabel:tOther.trim()||"Coordinator"});
     toast(`Signed in as ${name}`);
   }
-
   function draw(){
     wrap.innerHTML="";
-    wrap.appendChild(
-      div("modal-overlay",
-        div("modal-card",{style:"text-align:left"},
-          div("fb mb8",
-            div("fw9 fs-lg","Sign in to CampusConnect"),
-            S.isLoggedIn ? btn("btn-sm","✕",()=>wrap.innerHTML="") : null
-          ),
-          div("fs-sm muted mb12","Select your role (Student, Recruiter, Organization, Officer, or Someone Else) and sign in."),
-          div("fs-xs dim fw7 mb6","1. ROLE"),
-          div("role-grid",...ROLES.map(r=>{
-            const c = div("role-card"+(tempRole===r.id?" sel":""),
-              span("fs-lg",r.ico),
-              div("",div("fs-sm fw7",r.title),div("fs-xs muted",r.desc))
-            );
-            c.onclick=()=>{ tempRole=r.id; err=""; draw(); };
-            return c;
-          })),
-          tempRole==="other" ? div("mb12",inp("input",{value:tempOtherLabel,placeholder:"Specify role (e.g. Faculty, Mentor, Admin)...",onInput:e=>tempOtherLabel=e.target.value})) : null,
-          div("fs-xs dim fw7 mb6","2. CREDENTIALS"),
-          div("grid-2 mb12",
-            inp("input",{value:tempName,placeholder:"Full Name",onInput:e=>tempName=e.target.value}),
-            inp("input",{type:"email",value:tempEmail,placeholder:"Email address",onInput:e=>tempEmail=e.target.value})
-          ),
-          tempRole==="ambassador" ? div("mb12",
-            el("select",{className:"input",onchange:e=>tempCollege=e.target.value},
-              ...COLLEGES.map(c=>{const o=el("option",{value:c},c); if(c===tempCollege)o.selected=true; return o;})
-            )
-          ) : null,
-          div("av-grid",...AVATARS.map(a=>{
-            const o=div("av-opt"+(tempAvatar===a?" sel":""),a);
-            o.onclick=()=>{tempAvatar=a;draw();};
-            return o;
-          })),
-          err ? div("fs-xs mb12",{style:"color:hsl(var(--rose));font-weight:700"},err) : null,
-          el("button",{className:"btn",style:"width:100%;margin-bottom:10px;background:hsl(var(--fg));color:hsl(var(--bg))",onclick:()=>submit(true)},"Continue with Google (Demo Sign-In)"),
-          div("fb g8",
-            btn("","Continue as Guest",()=>{wrap.innerHTML="";setState({isLoggedIn:true,userRole:tempRole,view:tempRole,myName:tempName.trim()||"Guest",myEmail:"guest@campusconnect.app"});}),
-            btn("btn-primary","Sign In →",()=>submit(false))
-          )
-        )
-      )
-    );
+    wrap.appendChild(div("overlay",div("modal",
+      div("fb mb8",div("eyebrow eyebrow-dark",{style:"margin:0"},"Authentication"),S.isLoggedIn?btn("btn-sm","Close",()=>wrap.innerHTML=""):null),
+      div("h2 mb8","Sign in to CampusConnect"),
+      div("muted mb16",{style:"font-size:.88rem"},"Select your account classification to configure your workspace."),
+      div("role-grid",...ROLES.map(r=>{
+        const o=div("role-opt"+(tRole===r.id?" sel":""),div("fw7 mb8",{style:"font-size:.86rem"},r.title),div("muted",{style:"font-size:.74rem"},r.desc));
+        o.onclick=()=>{tRole=r.id;err="";draw();};return o;
+      })),
+      tRole==="other"?div("mb12",inp("input",{value:tOther,placeholder:"Specify role (Faculty, Mentor, Admin)",onInput:e=>tOther=e.target.value})):null,
+      div("grid-12 mb12",{style:"gap:10px"},
+        div("c-6",inp("input",{value:tName,placeholder:"Full Name",onInput:e=>tName=e.target.value})),
+        div("c-6",inp("input",{type:"email",value:tEmail,placeholder:"Email Address",onInput:e=>tEmail=e.target.value}))
+      ),
+      tRole==="ambassador"?div("mb16",el("select",{className:"input",onchange:e=>tCollege=e.target.value},...COLLEGES.map(c=>{const o=el("option",{value:c},c);if(c===tCollege)o.selected=true;return o;}))):null,
+      err?div("mb12",{style:"color:var(--crimson);font-size:.78rem;font-weight:600"},err):null,
+      el("button",{className:"btn btn-dark",style:"width:100%;margin-bottom:10px",onclick:()=>submit(false)},"Continue"),
+      el("button",{className:"btn",style:"width:100%",onclick:()=>submit(true)},"Continue with Google")
+    )));
   }
   draw();
 }
 
-// ═══════════════════════════════════════
-//  LIVE GITHUB READINESS ANALYZER
-// ═══════════════════════════════════════
-function scoreGH(user, repos){
-  let s=0; const good=[], imp=[];
-  const bk={profile:0,repos:0,activity:0,community:0,branding:0};
-  if(user.bio){bk.profile+=10;good.push("Bio configured")}else imp.push("Add a concise GitHub bio");
-  if(user.avatar_url&&!user.avatar_url.includes("gravatar")){bk.profile+=5;good.push("Custom avatar set")}
-  if(user.blog){bk.profile+=5;good.push("Website/portfolio linked")}else imp.push("Add a portfolio URL");
-  if(user.location){bk.profile+=5;good.push(`Location: ${user.location}`)}
+/* Live GitHub Readiness Analyzer */
+function scoreGH(user,repos){
+  let s=0;const good=[],imp=[],bk={profile:0,repos:0,activity:0,community:0,branding:0};
+  if(user.bio){bk.profile+=10;good.push("Engineering bio configured");}else imp.push("Add a concise profile bio");
+  if(user.avatar_url&&!user.avatar_url.includes("gravatar")){bk.profile+=5;good.push("Profile portrait verified");}
+  if(user.blog){bk.profile+=5;good.push("External portfolio linked");}else imp.push("Link a portfolio or personal site");
+  if(user.location){bk.profile+=5;good.push(`Location listed (${user.location})`);}
   s+=bk.profile;
 
   const stars=Array.isArray(repos)?repos.reduce((a,r)=>a+(r.stargazers_count||0),0):0;
-  const withDesc=Array.isArray(repos)?repos.filter(r=>r.description).length:0;
-  bk.repos=Math.min(Math.round((user.public_repos/25)*12),12)+Math.min(stars*2,8)+Math.min(withDesc,5);
-  if(user.public_repos>=5)good.push(`${user.public_repos} public repositories`); else imp.push("Publish more public repositories");
-  if(stars>0)good.push(`${stars} stars across top repos`); else imp.push("Add READMEs & live demos to earn stars");
+  const desc=Array.isArray(repos)?repos.filter(r=>r.description).length:0;
+  bk.repos=Math.min(Math.round((user.public_repos/25)*12),12)+Math.min(stars*2,8)+Math.min(desc,5);
+  if(user.public_repos>=5)good.push(`${user.public_repos} public repositories`);else imp.push("Publish additional public repositories");
+  if(stars>0)good.push(`${stars} stars across active repositories`);else imp.push("Document repositories with clear READMEs");
   s+=bk.repos;
 
   const recent=Array.isArray(repos)?repos.filter(r=>(Date.now()-new Date(r.updated_at))/86400000<90).length:0;
   bk.activity=Math.min(recent*4,20);
-  if(recent>0)good.push(`${recent} repos active in last 90 days`); else imp.push("Commit regularly within 90-day window");
+  if(recent>0)good.push(`${recent} repositories updated within 90 days`);else imp.push("Maintain consistent commits within a 90-day window");
   s+=bk.activity;
 
   bk.community=Math.min(Math.round((user.followers||0)/4),12)+(user.following>0?3:0);
-  if(user.followers>=10)good.push(`${user.followers} followers`); else imp.push("Grow open-source followers");
+  if(user.followers>=10)good.push(`${user.followers} followers`);else imp.push("Engage with open-source maintainers");
   s+=bk.community;
 
-  if(Array.isArray(repos)&&repos.some(r=>r.name.toLowerCase()===(user.login||"").toLowerCase())){bk.branding+=8;good.push("Profile README present");}else imp.push("Create a profile README repo");
+  if(Array.isArray(repos)&&repos.some(r=>r.name.toLowerCase()===(user.login||"").toLowerCase())){bk.branding+=8;good.push("Profile README repository detected");}else imp.push("Create a profile README repository");
   if(user.public_gists>0)bk.branding+=4;
   if(user.twitter_username)bk.branding+=3;
   s+=bk.branding;
 
-  const langs=Array.isArray(repos)?[...new Set(repos.map(r=>r.language).filter(Boolean))].slice(0,5):[];
-  return {score:Math.min(s,100),good,imp,bk,stars,langs,user};
+  return {score:Math.min(s,100),good,imp,bk,stars,user};
 }
 
 async function analyzeGitHub(override){
@@ -719,586 +457,275 @@ async function analyzeGitHub(override){
   if(!u||S.ghLoading)return;
   setState({ghInput:u,view:"ambassador",tab:"github",ghLoading:true,ghError:""});
   try{
-    const [ur,rr]=await Promise.all([
-      fetch(`https://api.github.com/users/${encodeURIComponent(u)}`),
-      fetch(`https://api.github.com/users/${encodeURIComponent(u)}/repos?sort=updated&per_page=20`)
-    ]);
-    if(ur.status===404)throw new Error(`User "${u}" not found.`);
-    if(ur.status===403)throw new Error("GitHub API rate limit exceeded. Try again shortly.");
+    const [ur,rr]=await Promise.all([fetch(`https://api.github.com/users/${encodeURIComponent(u)}`),fetch(`https://api.github.com/users/${encodeURIComponent(u)}/repos?sort=updated&per_page=20`)]);
+    if(ur.status===404)throw new Error(`GitHub account "${u}" not found.`);
+    if(ur.status===403)throw new Error("GitHub API rate limit reached. Try again shortly.");
     if(!ur.ok)throw new Error(`GitHub API error (${ur.status}).`);
     const [user,repos]=await Promise.all([ur.json(),rr.ok?rr.json():[]]);
-    const res=scoreGH(user,repos);
-    const xp=res.score>=70?200:res.score>=50?100:50;
-    const prev=S.myPts;
-    S.myPts+=xp; S.myGhScore=res.score; S.ghResult=res;
-    const q=S.dailyQuests.find(x=>x.action==="github"&&!x.done);
-    if(q){q.done=true;S.myPts+=q.pts;}
-    toast(`GitHub Readiness: ${res.score}/100 (+${xp} XP)`);
+    const res=scoreGH(user,repos),xp=res.score>=70?200:res.score>=50?100:50,prev=S.myPts;
+    S.myPts+=xp;S.myGhScore=res.score;S.ghResult=res;
+    toast(`GitHub Readiness Index: ${res.score}/100 (+${xp} XP)`);
     checkProgression(prev,true);
-  }catch(e){
-    S.ghError=e.message||"GitHub fetch failed.";
-  }finally{
-    S.ghLoading=false; saveState(); render();
-  }
+  }catch(e){S.ghError=e.message||"Unable to retrieve GitHub telemetry.";}
+  finally{S.ghLoading=false;saveState();render();}
 }
 
 function completeTask(id){
   const t=S.tasks.find(x=>x.id===id);
   if(!t||t.done)return;
-  const prev=S.myPts; t.done=true; S.myPts+=t.pts;
-  toast(`+${t.pts} XP — "${t.title}" completed`);
-  checkProgression(prev,true); render();
+  const prev=S.myPts;t.done=true;S.myPts+=t.pts;
+  toast(`Mission Verified (+${t.pts} XP)`);
+  checkProgression(prev,true);render();
 }
 
-function completeQuest(id, action){
-  const q=S.dailyQuests.find(x=>x.id===id);
-  if(q&&!q.done){
-    const prev=S.myPts; q.done=true; S.myPts+=q.pts;
-    if(S.dailyQuests.every(x=>x.done))S.myStreak+=1;
-    toast(`Quest completed (+${q.pts} XP)`);
-    checkProgression(prev,true);
-  }
-  if(action)setState({tab:action}); else render();
-}
-
-function Ring(score,size){
-  const R=size/2-8, C=2*Math.PI*R, pct=Math.min(score,100)/100;
-  const stroke=score>=70?"hsl(var(--get))":score>=50?"hsl(var(--amber))":"hsl(var(--fg))";
-  const w=div("ring-wrap"); w.style.width=size+"px"; w.style.height=size+"px";
-  w.appendChild(el("svg",{className:"ring-svg",width:size,height:size,viewBox:`0 0 ${size} ${size}`},
-    el("circle",{className:"ring-track",cx:size/2,cy:size/2,r:R}),
-    el("circle",{className:"ring-fill",cx:size/2,cy:size/2,r:R,stroke,"stroke-dasharray":C,"stroke-dashoffset":C*(1-pct)})
-  ));
-  w.appendChild(div("ring-center",div("fw9",{style:`font-size:${size*.26}px`},String(score))));
+function Gauge(score,size){
+  const R=size/2-8,C=2*Math.PI*R,pct=Math.min(score,100)/100,stroke=score>=70?"var(--emerald)":score>=50?"var(--ink)":"var(--crimson)";
+  const w=div("gauge");w.style.width=size+"px";w.style.height=size+"px";
+  w.appendChild(el("svg",{width:size,height:size,viewBox:`0 0 ${size} ${size}`},el("circle",{className:"g-track",cx:size/2,cy:size/2,r:R}),el("circle",{className:"g-fill",cx:size/2,cy:size/2,r:R,stroke,"stroke-dasharray":C,"stroke-dashoffset":C*(1-pct)})));
+  w.appendChild(div("g-center",{style:`font-size:${size*.28}px`},String(score)));
   return w;
 }
 
-// ═══════════════════════════════════════
-//  GROUPED SIDEBAR + TOPBAR + TOC RAIL
-// ═══════════════════════════════════════
-function vSidebar(){
-  const groups = [
-    {
-      id:"workspace", label:"Workspace",
-      items:[
-        {id:"dashboard",   view:"ambassador", ico:"🏠", label:"Dashboard"},
-        {id:"github",      view:"ambassador", ico:"⭐", label:"GitHub Readiness", badge:S.myGhScore>0?S.myGhScore+"/100":null},
-        {id:"tasks",       view:"ambassador", ico:"📋", label:"Missions", badge:String(S.tasks.filter(t=>!t.done).length)},
-        {id:"leaderboard", view:"ambassador", ico:"🏆", label:"Leaderboard"},
-        {id:"badges",      view:"ambassador", ico:"🏅", label:"Badges", badge:`${S.earnedBadges.length}/${BADGES_CATALOG.length}`}
-      ]
-    },
-    {
-      id:"portals", label:"Organization & Portals",
-      items:[
-        {id:"org",       view:"org",       ico:"🏢", label:"Organization View", badge:String(S.submissions.filter(s=>s.status==="pending").length||"")},
-        {id:"recruiter", view:"recruiter", ico:"👔", label:"Recruiter Pipeline"},
-        {id:"officer",   view:"officer",   ico:"📊", label:"Placement Officer"}
-      ]
-    },
-    {
-      id:"docs", label:"Developer & Docs",
-      items:[
-        {id:"api",       view:"ambassador", ico:"⚡", label:"API Reference"},
-        {id:"changelog", view:"ambassador", ico:"📝", label:"Changelog", badge:"v3.2"},
-        {id:"support",   view:"ambassador", ico:"🛟", label:"Support & Guides"}
-      ]
-    }
+/* Header */
+function vHeader(){
+  const tabs=[
+    ["dashboard","Overview"],
+    ["github","GitHub Telemetry"],
+    ["tasks","Missions"],
+    ["leaderboard","Rankings"],
+    ["badges","Milestones"]
   ];
-
-  const lv = getLevel(S.myPts);
-
-  return el("aside",{className:"sidebar"+(S.mobileMenuOpen?" open":"")},
-    div("",
-      div("brand mb12",{onclick:()=>setState({view:"ambassador",tab:"dashboard",mobileMenuOpen:false})},
-        div("brand-l",div("brand-mark","C"),span("","CampusConnect")),
-        span("ver-pill","v3.2")
+  return el("header",{className:"hdr"},
+    el("div",{className:"wordmark",onclick:()=>setState({view:"ambassador",tab:"dashboard"})},"CAMPUSCONNECT"),
+    S.view==="ambassador"?div("hdr-nav",...tabs.map(([k,l])=>el("button",{className:"nav-link"+(S.tab===k?" on":""),onclick:()=>setState({tab:k})},l))):div(""),
+    div("hdr-r",
+      div("seg",
+        el("button",{className:"seg-btn"+(S.view==="ambassador"?" on":""),onclick:()=>setState({view:"ambassador"})},"Ambassador"),
+        el("button",{className:"seg-btn"+(S.view==="org"?" on":""),onclick:()=>setState({view:"org"})},"Organization"),
+        el("button",{className:"seg-btn"+(S.view==="recruiter"?" on":""),onclick:()=>setState({view:"recruiter"})},"Recruiter"),
+        el("button",{className:"seg-btn"+(S.view==="officer"?" on":""),onclick:()=>setState({view:"officer"})},"Officer")
       ),
-      el("button",{className:"cmd-btn mb12",onclick:showCommandPalette},
-        span("","Search docs, API, roles..."),
-        span("kbd","⌘K")
-      ),
-      ...groups.map(g=>{
-        const collapsed = !!S.collapsedGroups[g.id];
-        return div("nav-group",
-          el("button",{className:"nav-group-hdr",onclick:()=>{S.collapsedGroups[g.id]=!collapsed;saveState();render();}},
-            span("",g.label),
-            span("",collapsed?"+":"−")
-          ),
-          div("nav-links"+(collapsed?" collapsed":""),
-            ...g.items.map(it=>{
-              const active = it.view==="ambassador" ? (S.view==="ambassador" && S.tab===it.id) : (S.view===it.view);
-              return el("button",{
-                className:"nav-link"+(active?" active":""),
-                onclick:()=>{
-                  if(it.view==="ambassador") setState({view:"ambassador",tab:it.id,mobileMenuOpen:false});
-                  else setState({view:it.view,mobileMenuOpen:false});
-                }
-              },
-                div("fca g8",span("",it.ico),span("",it.label)),
-                it.badge ? span("nav-badge",it.badge) : null
-              );
-            })
-          )
-        );
-      })
-    ),
-    div("side-footer",
-      div("user-box",
-        div("av",S.myAvatar),
-        div("f1 mn0",
-          div("fs-sm fw7",{style:"white-space:nowrap;overflow:hidden;text-overflow:ellipsis"},S.myName),
-          div("fs-xs muted",`${lv.badge} ${lv.name} · ${S.myPts.toLocaleString()} XP`)
-        )
-      ),
-      div("fca g6",
-        el("button",{className:"btn btn-sm f1",onclick:showLoginModal},"Switch Role"),
-        el("button",{className:"btn btn-sm",onclick:()=>{setState({isLoggedIn:false,view:"ambassador",tab:"dashboard"});showLoginModal();}},"Log Out")
-      )
+      btn("btn-sm","Cmd K",showCommandPalette),
+      btn("btn-sm",S.isLoggedIn?"Account":"Sign In",showLoginModal)
     )
   );
 }
 
-function vTopbar(){
-  const sectionName = S.view==="ambassador" ? S.tab : S.view;
-  return div("topbar",
-    div("fca g8",
-      div("mobile-bar",
-        el("button",{className:"icon-btn",onclick:()=>setState({mobileMenuOpen:!S.mobileMenuOpen})},"☰"),
-        el("button",{className:"icon-btn",onclick:showCommandPalette},"⌘K")
-      ),
-      div("crumbs",span("","CampusConnect"),span("","/"),el("strong",{style:"text-transform:capitalize"},sectionName))
-    ),
-    div("switcher",
-      el("button",{className:"sw-btn"+(S.view==="ambassador"?" on":""),onclick:()=>setState({view:"ambassador"})},"🎓 Ambassador"),
-      el("button",{className:"sw-btn"+(S.view==="org"?" on":""),onclick:()=>setState({view:"org"})},"🏢 Organization"),
-      el("button",{className:"sw-btn"+(S.view==="recruiter"?" on":""),onclick:()=>setState({view:"recruiter"})},"👔 Recruiter"),
-      el("button",{className:"sw-btn"+(S.view==="officer"?" on":""),onclick:()=>setState({view:"officer"})},"📊 Officer")
-    )
-  );
-}
-
-// ═══════════════════════════════════════
-//  PAGE VIEWS (WITH [data-toc] SECTIONS)
-// ═══════════════════════════════════════
+/* Ambassador Dashboard (Default View) */
 function vDashboard(){
-  updateSEO("Ambassador Dashboard", "Default CampusConnect Ambassador workspace with XP progression, daily quests, and GitHub readiness.");
-  const lv=getLevel(S.myPts), nx=getNext(S.myPts);
-  const xpPct=nx?Math.round(((S.myPts-lv.min)/(nx.min-lv.min))*100):100;
-  const done=S.tasks.filter(t=>t.done).length;
-  const all=[...PEER_AMBASSADORS,{id:0,pts:S.myPts}].sort((a,b)=>b.pts-a.pts);
-  const myRank=all.findIndex(a=>a.id===0)+1;
+  const lv=getLevel(S.myPts),nx=getNext(S.myPts),pct=nx?Math.round(((S.myPts-lv.min)/(nx.min-lv.min))*100):100,done=S.tasks.filter(t=>t.done).length;
+  const all=[...COHORT,{id:0,pts:S.myPts}].sort((a,b)=>b.pts-a.pts),rank=all.findIndex(a=>a.id===0)+1;
+  let ghQuick=S.ghInput||"";
 
-  // Cinematic Video / Ambient Hero Stage (HLS-ready + Safari/Fallback safe)
-  const vid = el("video",{className:"hero-video",autoplay:"",muted:"",loop:"",playsinline:""});
-
-  return div("page-body",
-    div("hero-stage",{"data-toc":"Overview"},
-      vid,
-      div("hero-ambient"),
-      div("hero-inner",
-        div("fb wrap g12 mb12",
-          div("",
-            span("tag mb8",`${lv.badge} ${lv.name} · Season 1`),
-            div("fw9",{style:"font-size:1.75rem;letter-spacing:-.03em"},"Welcome back, "+S.myName),
-            div("fs-sm muted",`${S.myCollege} · Cohort Rank #${myRank}`)
-          ),
-          div("",{style:"text-align:right"},
-            div("fw9",{style:"font-size:2.3rem;letter-spacing:-.04em;line-height:1"},S.myPts.toLocaleString()),
-            div("fs-xs dim","TOTAL XP")
-          )
+  return div("",
+    div("band-dark",
+      div("wrap",
+        div("eyebrow",`Tier ${lv.tier} · ${lv.name} · ${S.myCollege}`),
+        div("display",`Precision Campus Leadership, ${S.myName}.`),
+        div("lead mb24","Monitor your progression telemetry, verify live GitHub readiness, and coordinate campus engineering initiatives from a single cockpit."),
+        div("fca g12 wrap-flex",
+          btn("btn-light","Run GitHub Telemetry",()=>setState({tab:"github"})),
+          btn("btn-ghost-dark","Explore Missions",()=>setState({tab:"tasks"})),
+          btn("btn-ghost-dark","Organization View",()=>setState({view:"org"}))
         ),
-        div("xp-track",div("xp-fill",{style:`width:${xpPct}%`})),
-        div("fb fs-xs muted mb12",
-          span("",`${lv.min.toLocaleString()} XP`),
-          nx?span("",`${(nx.min-S.myPts).toLocaleString()} XP to ${nx.name}`):span("","Max tier reached")
+        div("bar-track",{style:"margin-top:40px"},div("bar-fill",{style:`width:${pct}%`})),
+        div("fb",{style:"font-size:.75rem;color:var(--light-muted)"},
+          span("",`${S.myPts.toLocaleString()} XP`),
+          nx?span("",`${(nx.min-S.myPts).toLocaleString()} XP to Tier ${nx.tier} (${nx.name})`):span("","Executive Tier Reached")
         ),
-        div("fca g8 wrap",
-          btn("btn-primary","⭐ Live GitHub Analyzer",()=>setState({tab:"github"})),
-          btn("","📋 Campus Missions",()=>setState({tab:"tasks"})),
-          btn("","🏢 Organization View",()=>setState({view:"org"}))
+        div("spec-grid",
+          div("",div("spec-val",`${S.myPts.toLocaleString()}`),div("spec-lbl","Progression XP")),
+          div("",div("spec-val",`#${rank}`),div("spec-lbl","Cohort Position")),
+          div("",div("spec-val",S.myGhScore>0?`${S.myGhScore}/100`:"--"),div("spec-lbl","GitHub Index")),
+          div("",div("spec-val",`${done}/${S.tasks.length}`),div("spec-lbl","Missions Verified"))
         )
       )
     ),
-
-    div("grid-4",{"data-toc":"Key Metrics"},
-      ...[
-        {v:`🔥 ${S.myStreak}d`, l:"Active Streak"},
-        {v:`${done}/${S.tasks.length}`, l:"Missions Done"},
-        {v:S.myGhScore>0?`${S.myGhScore}/100`:"—", l:"GitHub Score"},
-        {v:`${S.earnedBadges.length}/${BADGES_CATALOG.length}`, l:"Badges Unlocked"}
-      ].map(k=>div("kpi",div("kpi-val",k.v),div("kpi-lbl",k.l)))
-    ),
-
-    div("card",{"data-toc":"Daily Quests"},
-      div("fb mb12",div("fw7","Daily Quests"),span("tag",`${S.dailyQuests.filter(q=>q.done).length}/${S.dailyQuests.length} Done`)),
-      ...S.dailyQuests.map(q=>div("fb wrap g8",{style:"padding:10px 0;border-bottom:1px solid hsl(var(--border))"},
-        div("",div("fs-sm fw7",q.title),div("fs-xs muted",`+${q.pts} XP`)),
-        q.done?span("tag tag-added","Completed"):btn("btn-sm","Complete →",()=>completeQuest(q.id,q.action))
-      ))
-    ),
-
-    div("grid-3",{"data-toc":"Docs & Support"},
-      el("button",{className:"cat-card",onclick:()=>setState({tab:"api"})},
-        div("fw7","⚡ API Reference"),
-        div("fs-xs muted","Color-coded endpoints, parameter tables & fetch snippets.")
-      ),
-      el("button",{className:"cat-card",onclick:()=>setState({tab:"changelog"})},
-        div("fw7","📝 Changelog"),
-        div("fs-xs muted","Track Added, Improved & Fixed platform updates.")
-      ),
-      el("button",{className:"cat-card",onclick:()=>setState({tab:"support"})},
-        div("fw7","🛟 Support & Guides"),
-        div("fs-xs muted","Onboarding docs, GitHub scoring guide & FAQ.")
+    div("band-light",
+      div("wrap",
+        div("grid-12",
+          div("tile c-7",
+            div("eyebrow eyebrow-dark","Active Missions"),
+            div("h2 mb16","Execution Queue"),
+            ...S.tasks.slice(0,4).map(t=>div("row-item",
+              div("f1",div("fw7",{style:"font-size:.92rem"},t.title),div("muted",{style:"font-size:.8rem"},`${t.cat} · +${t.pts} XP`)),
+              t.done?span("pill pill-ok","Verified"):btn("btn-sm","Complete",()=>completeTask(t.id))
+            ))
+          ),
+          div("tile c-5",
+            div("eyebrow eyebrow-dark","Live API Diagnostics"),
+            div("h2 mb12","GitHub Readiness"),
+            div("muted mb16",{style:"font-size:.86rem"},"Query live repository metrics, documentation standards, and commit cadence directly from GitHub."),
+            S.myGhScore>0?div("fca g16 mb16",Gauge(S.myGhScore,78),div("",div("fw7",S.ghResult?.user?.login||"Verified"),div("muted",{style:"font-size:.8rem"},S.myGhScore>=70?"Readiness threshold met":"Additional repositories recommended"))):null,
+            div("fca g8",
+              inp("input f1",{value:ghQuick,placeholder:"GitHub username",onInput:e=>ghQuick=e.target.value,onKeydown:e=>e.key==="Enter"&&analyzeGitHub(ghQuick)}),
+              btn("btn-dark btn-sm","Analyze",()=>analyzeGitHub(ghQuick))
+            )
+          )
+        )
       )
     )
   );
 }
 
 function vGitHub(){
-  updateSEO("GitHub Readiness Analyzer", "Live GitHub profile & repository readiness scoring powered by api.github.com.");
-  const inputRow = div("fca g8",
-    inp("input f1",{value:S.ghInput,placeholder:"GitHub username (e.g. 093rjain-ro, torvalds)...",onInput:e=>S.ghInput=e.target.value,onKeydown:e=>e.key==="Enter"&&analyzeGitHub()}),
-    btn("btn-primary",S.ghLoading?"Analyzing...":"Analyze →",()=>analyzeGitHub(),S.ghLoading)
-  );
-  return div("page-body",
-    div("card",{"data-toc":"Profile Lookup"},
-      div("fw9 fs-lg mb4","Live GitHub Readiness Analyzer"),
-      div("fs-sm muted mb12","Fetches real-time profile & repository metrics from api.github.com and awards XP automatically."),
-      inputRow,
-      S.ghError?div("fs-xs mt8",{style:"color:hsl(var(--rose))"},S.ghError):null
-    ),
-    S.ghResult ? div("",
-      div("card",{"data-toc":"Readiness Score"},
-        div("fca g12 wrap",
-          Ring(S.ghResult.score,96),
-          div("f1 mn0",
-            div("fw9 fs-lg",S.ghResult.user.name||S.ghResult.user.login),
-            div("fs-sm muted mb8",`${S.ghResult.user.public_repos} repos · ${S.ghResult.user.followers} followers · ${S.ghResult.stars} stars`),
-            span(S.ghResult.score>=70?"tag tag-added":"tag tag-fixed",S.ghResult.score>=70?"Recruiter Ready":"Needs Work")
-          )
-        )
+  return div("band-light",div("wrap",
+    div("eyebrow eyebrow-dark","Telemetry"),
+    div("h2 mb8","GitHub Readiness Analyzer"),
+    div("muted mb24","Real-time engineering evaluation via GitHub REST API."),
+    div("tile mb24",
+      div("fca g12 wrap-flex",
+        inp("input f1",{value:S.ghInput,placeholder:"Enter GitHub handle (e.g. 093rjain-ro, torvalds)",onInput:e=>S.ghInput=e.target.value,onKeydown:e=>e.key==="Enter"&&analyzeGitHub()}),
+        btn("btn-dark",S.ghLoading?"Evaluating...":"Evaluate Profile",()=>analyzeGitHub(),S.ghLoading)
       ),
-      div("grid-2",{"data-toc":"Insights"},
-        div("card",div("card-lbl","Strengths"),...S.ghResult.good.map(g=>div("fs-sm muted mb4","✓ "+g))),
-        div("card",div("card-lbl","Action Items"),...S.ghResult.imp.map(i=>div("fs-sm muted mb4","• "+i)))
-      )
-    ) : null
-  );
+      S.ghError?div("mt16",{style:"color:var(--crimson);font-size:.84rem;font-weight:600"},S.ghError):null
+    ),
+    S.ghResult?div("grid-12",
+      div("tile c-4",
+        div("eyebrow eyebrow-dark","Composite Score"),
+        div("fca g16 mb16",Gauge(S.ghResult.score,96),div("",div("fw7",S.ghResult.user.name||S.ghResult.user.login),div("muted",{style:"font-size:.8rem"},`${S.ghResult.user.public_repos} Repos · ${S.ghResult.stars} Stars`))),
+        span(S.ghResult.score>=70?"pill pill-ok":"pill pill-alert",S.ghResult.score>=70?"Readiness Met":"Below Threshold")
+      ),
+      div("tile c-8",
+        div("eyebrow eyebrow-dark","Telemetry Breakdown"),
+        ...[["Profile",S.ghResult.bk.profile,25],["Repositories",S.ghResult.bk.repos,25],["Activity (90d)",S.ghResult.bk.activity,20],["Community",S.ghResult.bk.community,15],["Branding",S.ghResult.bk.branding,15]]
+        .map(([l,v,m])=>div("mb12",div("fb mb8",{style:"font-size:.8rem"},span("fw7",l),span("mono muted",`${v}/${m}`)),div("bar-track-light",div("bar-fill-dark",{style:`width:${Math.round((v/m)*100)}%`}))))
+      ),
+      div("tile c-6",div("eyebrow eyebrow-dark","Verified Signals"),...S.ghResult.good.map(g=>div("row-item",span("",g),span("pill pill-ok","Pass")))),
+      div("tile c-6",div("eyebrow eyebrow-dark","Optimization Targets"),...S.ghResult.imp.map(i=>div("row-item",span("",i),span("pill","Action"))))
+    ):null
+  ));
 }
 
 function vTasks(){
-  updateSEO("Campus Missions", "Complete ambassador missions to earn XP and unlock badges automatically.");
-  return div("page-body",
-    div("card",{"data-toc":"Mission Progress"},
-      div("fw9 fs-lg mb4","Campus Missions"),
-      div("fs-sm muted","Completing tasks automatically recalculates your XP, level, and unlocked badges.")
-    ),
-    div("",{"data-toc":"Active Missions"},
-      ...S.tasks.map(t=>div("card",
-        div("fb wrap g12",
-          div("f1 mn0",
-            div("fca g8 mb4",span("fw7 fs-sm",t.title),span("tag",t.cat)),
-            div("fs-xs muted",t.desc)
-          ),
-          div("fca g8",
-            span("mono fs-xs fw7",`+${t.pts} XP`),
-            t.done?span("tag tag-added","Done"):btn("btn-primary btn-sm","Complete",()=>completeTask(t.id))
-          )
-        )
-      ))
-    )
-  );
+  return div("band-light",div("wrap",
+    div("eyebrow eyebrow-dark","Execution"),
+    div("h2 mb24","Campus Missions"),
+    div("tile",...S.tasks.map(t=>div("row-item",
+      div("f1",div("fw7 mb8",t.title),div("muted",{style:"font-size:.84rem"},t.desc)),
+      div("fca g12",span("pill",t.cat),span("mono fw7",{style:"font-size:.82rem"},`+${t.pts} XP`),t.done?span("pill pill-ok","Verified"):btn("btn-dark btn-sm","Complete",()=>completeTask(t.id)))
+    )))
+  ));
 }
 
 function vLeaderboard(){
-  updateSEO("Cohort Leaderboard", "Live rankings across campuses based on XP and GitHub readiness.");
-  const all=[...PEER_AMBASSADORS,{id:0,name:`${S.myName} (You)`,college:S.myCollege,pts:S.myPts,streak:S.myStreak,ghScore:S.myGhScore}].sort((a,b)=>b.pts-a.pts);
-  return div("page-body",
-    div("card",{"data-toc":"Cohort Rankings"},
-      div("fw9 fs-lg mb12","Cohort Leaderboard"),
-      ...all.map((a,i)=>div("fb wrap g8",{style:`padding:10px 8px;border-bottom:1px solid hsl(var(--border));${a.id===0?"background:hsl(var(--surface));border-radius:8px;":""}`},
-        div("fca g12",span("mono fs-xs dim",`#${i+1}`),div("",div("fs-sm fw7",a.name),div("fs-xs muted",a.college))),
-        div("fca g8",span("tag",`GH ${a.ghScore||"—"}`),span("mono fs-sm fw7",`${a.pts.toLocaleString()} XP`))
-      ))
-    )
-  );
+  const all=[...COHORT,{id:0,name:`${S.myName} (You)`,college:S.myCollege,pts:S.myPts,gh:S.myGhScore}].sort((a,b)=>b.pts-a.pts);
+  return div("band-light",div("wrap",
+    div("eyebrow eyebrow-dark","Performance"),
+    div("h2 mb24","Cohort Rankings"),
+    div("tile",...all.map((a,i)=>div("row-item",{style:a.id===0?"background:var(--platinum);padding:16px 12px;border-radius:4px":""},
+      div("fca g16",span("mono fw7 muted",`0${i+1}`),div("",div("fw7",a.name),div("muted",{style:"font-size:.8rem"},a.college))),
+      div("fca g12",span("pill",`GH ${a.gh||"--"}`),span("mono fw7",`${a.pts.toLocaleString()} XP`))
+    )))
+  ));
 }
 
 function vBadges(){
-  updateSEO("Badges & Milestones", "Automatic badge progression unlocked by XP, streak, and GitHub readiness.");
-  return div("page-body",
-    div("card",{"data-toc":"Badge Progression"},
-      div("fw9 fs-lg mb4",`Badges (${S.earnedBadges.length}/${BADGES_CATALOG.length})`),
-      div("fs-sm muted","Unlocked automatically whenever you cross task, streak, XP, or GitHub thresholds.")
-    ),
-    div("badge-grid",{"data-toc":"Catalog"},
-      ...BADGES_CATALOG.map(b=>{
-        const on=S.earnedBadges.includes(b.id);
-        return div("badge-item"+(on?" earned":" locked"),
-          div("",{style:"font-size:1.8rem;margin-bottom:6px"},b.ico),
-          div("fs-sm fw7 mb4",b.name),
-          div("fs-xs muted mb4",b.desc),
-          span(on?"tag tag-added":"tag",on?"Earned":`+${b.pts} XP`)
-        );
-      })
-    )
-  );
-}
-
-function vAPI(){
-  updateSEO("API Reference", "CampusConnect REST API endpoints, parameters, and live fetch examples.");
-  const ghSnippet = `curl -s "https://api.github.com/users/093rjain-ro" | jq '{login, public_repos, followers}'`;
-  const postSnippet = `fetch("/api/ambassadors/progress", {\n  method: "POST",\n  headers: { "Content-Type": "application/json" },\n  body: JSON.stringify({ role: "${S.userRole}", xp: ${S.myPts} })\n});`;
-
-  return div("page-body",
-    div("card",{"data-toc":"Introduction"},
-      div("fw9 fs-lg mb4","API Reference"),
-      div("fs-sm muted","Production-grade endpoint blocks documenting the live GitHub Readiness Analyzer and CampusConnect progression schema.")
-    ),
-    div("endpoint-block",{"data-toc":"GET GitHub Profile"},
-      div("endpoint-hdr",
-        div("fca g8",span("tag tag-get","GET"),span("endpoint-path","https://api.github.com/users/{username}")),
-        btn("btn-sm","Copy cURL",()=>copyText(ghSnippet,"cURL snippet"))
-      ),
-      el("table",{className:"param-tbl"},
-        el("thead",{},el("tr",{},el("th",{},"Parameter"),el("th",{},"Type"),el("th",{},"Description"))),
-        el("tbody",{},
-          el("tr",{},el("td",{className:"mono"},"username"),el("td",{className:"muted"},"string (required)"),el("td",{className:"muted"},"Public GitHub handle scored across 5 readiness dimensions."))
-        )
-      ),
-      el("pre",{className:"code-pre"},ghSnippet)
-    ),
-    div("endpoint-block",{"data-toc":"POST Progress Event"},
-      div("endpoint-hdr",
-        div("fca g8",span("tag tag-post","POST"),span("endpoint-path","/api/ambassadors/progress")),
-        btn("btn-sm","Copy Fetch",()=>copyText(postSnippet,"Fetch snippet"))
-      ),
-      el("table",{className:"param-tbl"},
-        el("thead",{},el("tr",{},el("th",{},"Field"),el("th",{},"Type"),el("th",{},"Description"))),
-        el("tbody",{},
-          el("tr",{},el("td",{className:"mono"},"role"),el("td",{className:"muted"},"enum"),el("td",{className:"muted"},"ambassador | org | recruiter | officer | other")),
-          el("tr",{},el("td",{className:"mono"},"xp"),el("td",{className:"muted"},"number"),el("td",{className:"muted"},"Updated XP total triggering automatic badge checks."))
-        )
-      ),
-      el("pre",{className:"code-pre"},postSnippet)
-    )
-  );
-}
-
-function vChangelog(){
-  updateSEO("Changelog", "Typed release notes tagged Added, Improved, and Fixed.");
-  return div("page-body",
-    div("card",{"data-toc":"Release History"},
-      div("fw9 fs-lg mb4","Changelog"),
-      div("fs-sm muted","Dated product updates tagged by change type.")
-    ),
-    ...CHANGELOG_DATA.map(rel=>div("card",{"data-toc":rel.version},
-      div("fb mb12",div("fw9",rel.version),span("mono fs-xs muted",rel.date)),
-      ...rel.items.map(it=>{
-        const cls = it.type==="Added"?"tag-added":it.type==="Improved"?"tag-improved":"tag-fixed";
-        return div("fca g8 mb8",{style:"align-items:flex-start"},span(`tag ${cls}`,it.type),span("fs-sm muted",it.text));
-      })
-    ))
-  );
-}
-
-function vSupport(){
-  updateSEO("Support & Guides", "Documentation shortcuts, role switching guide, and demo reset.");
-  return div("page-body",
-    div("card",{"data-toc":"Quick Help"},
-      div("fw9 fs-lg mb4","Support & Architecture"),
-      div("fs-sm muted mb12","Need to test first-time onboarding, switch roles, or inspect the API specification? Use the links below."),
-      div("fca g8 wrap",
-        btn("btn-primary","🔐 Open Login & Role Modal",showLoginModal),
-        btn("","⚡ View API Reference",()=>setState({tab:"api"})),
-        btn("","🔄 Reset Local Demo",()=>{localStorage.removeItem(STORAGE_KEY);S=getDefaultState();render();showLoginModal();})
-      )
-    )
-  );
+  return div("band-light",div("wrap",
+    div("eyebrow eyebrow-dark","Progression"),
+    div("h2 mb24",`Milestones (${S.earnedBadges.length}/${BADGES.length})`),
+    div("grid-12",...BADGES.map(b=>{
+      const on=S.earnedBadges.includes(b.id);
+      return div("tile c-4",{style:on?"border-color:var(--ink)":"opacity:.45"},
+        div("fb mb12",span("mono muted",{style:"font-size:.72rem"},`+${b.pts} XP`),span(on?"pill pill-ok":"pill",on?"Unlocked":"Locked")),
+        div("fw7 mb8",{style:"font-size:1.05rem"},b.name),
+        div("muted",{style:"font-size:.82rem"},b.desc)
+      );
+    }))
+  ));
 }
 
 function vOrg(){
-  updateSEO("Organization View", "Manage campus ambassador cohorts, approvals, and missions.");
-  const cohort=[...PEER_AMBASSADORS,{id:0,name:`${S.myName} (You)`,college:S.myCollege,pts:S.myPts,ghScore:S.myGhScore}].sort((a,b)=>b.pts-a.pts);
-  const pending=S.submissions.filter(s=>s.status==="pending");
-  return div("page-body",
-    div("grid-3",{"data-toc":"Cohort KPIs"},
-      div("kpi",div("kpi-val",String(cohort.length)),div("kpi-lbl","Active Ambassadors")),
-      div("kpi",div("kpi-val",String(pending.length)),div("kpi-lbl","Pending Approvals")),
-      div("kpi",div("kpi-val",`${S.tasks.filter(t=>t.done).length}/${S.tasks.length}`),div("kpi-lbl","Missions Done"))
-    ),
-    div("card",{"data-toc":"Approval Queue"},
-      div("card-lbl","Submission Approval Queue"),
-      ...S.submissions.map(sub=>div("fb wrap g8",{style:"padding:10px 0;border-bottom:1px solid hsl(var(--border))"},
-        div("",div("fs-sm fw7",sub.title),div("fs-xs muted",`${sub.ambassador} · +${sub.pts} XP`)),
+  const cohort=[...COHORT,{id:0,name:`${S.myName} (You)`,college:S.myCollege,pts:S.myPts,gh:S.myGhScore}].sort((a,b)=>b.pts-a.pts);
+  return div("band-light",div("wrap",
+    div("eyebrow eyebrow-dark","Administration"),
+    div("h2 mb24","Organization Oversight"),
+    div("tile mb24",
+      div("eyebrow eyebrow-dark","Pending Submissions"),
+      ...S.submissions.map(sub=>div("row-item",
+        div("",div("fw7",sub.title),div("muted",{style:"font-size:.82rem"},`${sub.ambassador} · +${sub.pts} XP`)),
         sub.status==="pending"
-          ? div("fca g6",
-              btn("btn-primary btn-sm","Approve",()=>{
-                const prev=S.myPts; sub.status="approved";
-                if(sub.isMe){S.myPts+=sub.pts; toast(`Approved (+${sub.pts} XP)`); checkProgression(prev,true);}
+          ? div("fca g8",
+              btn("btn-dark btn-sm","Approve",()=>{
+                const prev=S.myPts;sub.status="approved";
+                if(sub.isMe){S.myPts+=sub.pts;toast(`Submission Approved (+${sub.pts} XP)`);checkProgression(prev,true);}
                 else toast(`Approved for ${sub.ambassador}`);
-                saveState(); render();
+                saveState();render();
               }),
-              btn("btn-sm","Reject",()=>{sub.status="rejected";saveState();render();})
+              btn("btn-sm","Decline",()=>{sub.status="rejected";saveState();render();})
             )
-          : span("tag",sub.status.toUpperCase())
+          : span("pill",sub.status)
       ))
     ),
-    div("card",{"data-toc":"Cohort Roster"},
-      div("card-lbl","Cohort Roster"),
-      ...cohort.map(a=>div("fb g8",{style:"padding:8px 0;border-bottom:1px solid hsl(var(--border))"},
-        div("",div("fs-sm fw7",a.name),div("fs-xs muted",a.college)),
-        span("mono fs-xs fw7",`${a.pts.toLocaleString()} XP`)
-      ))
+    div("tile",
+      div("eyebrow eyebrow-dark","Active Cohort"),
+      ...cohort.map(a=>div("row-item",div("",div("fw7",a.name),div("muted",{style:"font-size:.8rem"},a.college)),span("mono fw7",`${a.pts.toLocaleString()} XP`)))
     )
-  );
+  ));
 }
 
 function vRecruiter(){
-  updateSEO("Recruiter Pipeline", "Review shortlisted student applicants and issue offers.");
-  return div("page-body",
-    div("card",{"data-toc":"Pipeline"},
-      div("fw9 fs-lg mb4",`Recruiter Pipeline — ${S.myName}`),
-      div("fs-sm muted mb12","Review student GitHub readiness and issue campus placement offers."),
-      ...S.applicants.map(ap=>div("fb wrap g8",{style:"padding:10px 0;border-bottom:1px solid hsl(var(--border))"},
-        div("",div("fs-sm fw7",`${ap.name} · ${ap.college}`),div("fs-xs muted",`CGPA ${ap.cgpa} · ${ap.skills} · GH ${ap.gh}/100`)),
-        div("fca g6",
-          ap.status==="applied"?btn("btn-sm","Shortlist",()=>{ap.status="shortlisted";saveState();render();}):span("tag tag-improved",ap.status),
-          ap.status!=="offered"?btn("btn-primary btn-sm","Issue Offer",()=>{ap.status="offered";S.offers.unshift({id:"o"+Date.now(),student:ap.name,company:"Partner Co",role:"SDE",lpa:20,status:"Issued"});saveState();toast(`Offer issued to ${ap.name}`);render();}):null
-        )
-      ))
-    )
-  );
+  return div("band-light",div("wrap",
+    div("eyebrow eyebrow-dark","Talent Acquisition"),
+    div("h2 mb24","Recruiter Pipeline"),
+    div("tile",...S.applicants.map(ap=>div("row-item",
+      div("",div("fw7",`${ap.name} — ${ap.college}`),div("muted",{style:"font-size:.82rem"},`CGPA ${ap.cgpa} · ${ap.skills} · GitHub Index ${ap.gh}/100`)),
+      div("fca g8",
+        ap.status==="applied"?btn("btn-sm","Shortlist",()=>{ap.status="shortlisted";saveState();render();}):span("pill",ap.status),
+        ap.status!=="offered"?btn("btn-dark btn-sm","Issue Offer",()=>{ap.status="offered";S.offers.unshift({id:"o"+Date.now(),student:ap.name,company:"Partner Enterprise",role:"Software Engineer",lpa:20,status:"Issued"});saveState();toast(`Offer issued to ${ap.name}`);render();}):null
+      )
+    )))
+  ));
 }
 
 function vOfficer(){
-  updateSEO("Placement Officer Hub", "Manage recruitment drives, eligibility criteria, and offers.");
-  return div("page-body",
-    div("card",{"data-toc":"Active Drives"},
-      div("fw9 fs-lg mb4","Placement Officer Hub"),
-      div("fs-sm muted mb12","Active campus drives and issued offers."),
-      ...S.drives.map(d=>div("fb wrap g8",{style:"padding:10px 0;border-bottom:1px solid hsl(var(--border))"},
-        div("",div("fs-sm fw7",`${d.company} — ${d.role}`),div("fs-xs muted",`Min CGPA ${d.minCgpa} · ${d.branches}`)),
-        span("mono fs-sm fw7",`₹${d.lpa} LPA`)
-      ))
-    ),
-    div("card",{"data-toc":"Issued Offers"},
-      div("card-lbl","Issued Offers"),
-      ...S.offers.map(o=>div("fb g8",{style:"padding:8px 0;border-bottom:1px solid hsl(var(--border))"},
-        div("",div("fs-sm fw7",o.student),div("fs-xs muted",`${o.company} · ${o.role}`)),
-        span("tag tag-added",`₹${o.lpa} LPA`)
-      ))
+  return div("band-light",div("wrap",
+    div("eyebrow eyebrow-dark","Campus Placement"),
+    div("h2 mb24","Placement Officer Hub"),
+    div("grid-12",
+      div("tile c-7",div("eyebrow eyebrow-dark","Active Drives"),...S.drives.map(d=>div("row-item",div("",div("fw7",`${d.company} — ${d.role}`),div("muted",{style:"font-size:.8rem"},`Min CGPA ${d.minCgpa} · ${d.branches}`)),span("mono fw7",`₹${d.lpa} LPA`)))),
+      div("tile c-5",div("eyebrow eyebrow-dark","Issued Offers"),...S.offers.map(o=>div("row-item",div("",div("fw7",o.student),div("muted",{style:"font-size:.8rem"},o.company)),span("pill pill-ok",`₹${o.lpa} LPA`))))
     )
-  );
+  ));
 }
 
 function vOther(){
-  updateSEO("Workspace Launcher", "Guest, Mentor, or Admin access to CampusConnect.");
-  return div("page-body",
-    div("card",{"data-toc":"Role Launcher"},
-      div("fw9 fs-lg mb4",`Welcome, ${S.myName} (${S.otherRoleLabel})`),
-      div("fs-sm muted mb12","Choose any CampusConnect workspace below or press ⌘K to navigate."),
-      div("fca g8 wrap",
-        btn("btn-primary","🎓 Ambassador Dashboard",()=>setState({view:"ambassador",tab:"dashboard"})),
-        btn("","🏢 Organization View",()=>setState({view:"org"})),
-        btn("","👔 Recruiter View",()=>setState({view:"recruiter"})),
-        btn("","📊 Placement Officer View",()=>setState({view:"officer"}))
-      )
+  return div("band-light",div("wrap",
+    div("eyebrow eyebrow-dark",S.otherRoleLabel),
+    div("h2 mb16",`Workspace Access — ${S.myName}`),
+    div("fca g12 wrap-flex",
+      btn("btn-dark","Ambassador Cockpit",()=>setState({view:"ambassador",tab:"dashboard"})),
+      btn("","Organization Oversight",()=>setState({view:"org"})),
+      btn("","Recruiter Pipeline",()=>setState({view:"recruiter"})),
+      btn("","Placement Officer",()=>setState({view:"officer"}))
     )
-  );
+  ));
 }
 
-// ═══════════════════════════════════════
-//  SCROLL-SPY TABLE OF CONTENTS
-// ═══════════════════════════════════════
-let tocObserver = null;
-function vTocRail(){
-  return el("aside",{className:"toc-rail"},
-    div("toc-title","On this page"),
-    div("toc-list",{id:"toc-list"})
-  );
-}
-
-function wireScrollSpy(){
-  if(tocObserver){ tocObserver.disconnect(); tocObserver = null; }
-  const tocList = document.getElementById("toc-list");
-  if(!tocList) return;
-  tocList.innerHTML = "";
-  const sections = Array.from(document.querySelectorAll("[data-toc]"));
-  if(!sections.length){
-    tocList.innerHTML = `<span class="fs-xs dim" style="padding-left:10px">No subsections</span>`;
-    return;
-  }
-
-  const links = sections.map((sec, idx)=>{
-    const label = sec.getAttribute("data-toc");
-    const id = "toc-sec-" + idx;
-    sec.id = id;
-    const a = el("a",{
-      className:"toc-link"+(idx===0?" active":""),
-      onclick:()=>sec.scrollIntoView({behavior:"smooth",block:"start"})
-    },label);
-    tocList.appendChild(a);
-    return {sec, a};
-  });
-
-  if("IntersectionObserver" in window){
-    tocObserver = new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          links.forEach(l=>l.a.classList.toggle("active", l.sec===entry.target));
-        }
-      });
-    }, {rootMargin:"-20% 0px -65% 0px", threshold:0.05});
-    sections.forEach(s=>tocObserver.observe(s));
-  }
-}
-
-// ═══════════════════════════════════════
-//  MAIN RENDER
-// ═══════════════════════════════════════
 function render(){
   const app=document.getElementById("app");
   app.innerHTML="";
-
-  let page;
-  if(S.view==="org") page=vOrg();
-  else if(S.view==="recruiter") page=vRecruiter();
-  else if(S.view==="officer") page=vOfficer();
-  else if(S.view==="other") page=vOther();
-  else {
-    if(S.tab==="dashboard") page=vDashboard();
-    else if(S.tab==="github") page=vGitHub();
-    else if(S.tab==="tasks") page=vTasks();
-    else if(S.tab==="leaderboard") page=vLeaderboard();
-    else if(S.tab==="badges") page=vBadges();
-    else if(S.tab==="api") page=vAPI();
-    else if(S.tab==="changelog") page=vChangelog();
-    else if(S.tab==="support") page=vSupport();
-    else page=vDashboard();
+  app.appendChild(vHeader());
+  if(S.view==="org")app.appendChild(vOrg());
+  else if(S.view==="recruiter")app.appendChild(vRecruiter());
+  else if(S.view==="officer")app.appendChild(vOfficer());
+  else if(S.view==="other")app.appendChild(vOther());
+  else{
+    if(S.tab==="github")app.appendChild(vGitHub());
+    else if(S.tab==="tasks")app.appendChild(vTasks());
+    else if(S.tab==="leaderboard")app.appendChild(vLeaderboard());
+    else if(S.tab==="badges")app.appendChild(vBadges());
+    else app.appendChild(vDashboard());
   }
-
-  const backdrop = div("drawer-backdrop"+(S.mobileMenuOpen?" open":""),{onclick:()=>setState({mobileMenuOpen:false})});
-  app.appendChild(backdrop);
-  app.appendChild(
-    div("shell",
-      vSidebar(),
-      div("main-col", vTopbar(), page),
-      vTocRail()
-    )
-  );
-  wireScrollSpy();
+  app.appendChild(el("footer",{className:"ftr"},div("wrap fb wrap-flex g12",span("wordmark",{style:"color:var(--porcelain);font-size:.85rem"},"CAMPUSCONNECT"),span("","Engineering & Campus Placement Telemetry"))));
 }
 
-try {
-  checkProgression(S.myPts, false);
+try{
+  checkProgression(S.myPts,false);
   render();
-  if(!S.isLoggedIn){
-    showLoginModal();
-  }
-} catch (err) {
-  document.getElementById("app").innerHTML = `<div style="padding:32px;color:#f87171;font-family:monospace;">App Error: ${err.message}</div>`;
+  if(!S.isLoggedIn)showLoginModal();
+}catch(err){
+  document.getElementById("app").innerHTML=`<div style="padding:32px;color:#d5001c;font-family:monospace">Error: ${err.message}</div>`;
 }
 </script>
 </body>
