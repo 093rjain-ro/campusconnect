@@ -393,7 +393,7 @@ function _process(cls, ch) {
     else children.push(c);
   }
   return {attrs, children};
-}
+} btn("btn-ghost btn",{style:"padding:5px 10px;font-size:.74rem"},"Welcome",showWelcomeModal),
 function div(cls,...ch){ const p=_process(cls,ch); return el("div",p.attrs,...p.children); }
 function span(cls,...ch){ const p=_process(cls,ch); return el("span",p.attrs,...p.children); }
 function btn(cls,label,onClick,disabled){
