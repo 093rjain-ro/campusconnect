@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>CampusConnect — Ambassador Platform</title>
+<title>CampusConnect — Ambassador &amp; Placement Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
 <style>
@@ -31,7 +31,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .brand b{background:linear-gradient(135deg,var(--cy),var(--pu));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .topbar-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
-.view-switcher{display:inline-flex;background:var(--s);border:1px solid var(--b);border-radius:999px;padding:3px;gap:3px}
+.view-switcher{display:inline-flex;background:var(--s);border:1px solid var(--b);border-radius:999px;padding:3px;gap:3px;flex-wrap:wrap}
 .vs-btn{border:none;background:transparent;color:var(--t2);padding:5px 12px;border-radius:999px;font-family:var(--fb);font-size:.76rem;font-weight:700;cursor:pointer;transition:all .2s}
 .vs-btn.on{background:linear-gradient(135deg,var(--cy),var(--pu));color:#000}
 .vs-btn.on-org{background:linear-gradient(135deg,var(--pu),var(--cy));color:#fff}
@@ -48,7 +48,7 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .tab:hover{color:var(--t)}
 .tab.on{color:var(--cy);border-bottom-color:var(--cy)}
 
-.content{padding:22px 24px;max-width:880px;margin:0 auto}
+.content{padding:22px 24px;max-width:900px;margin:0 auto}
 
 .card{background:var(--s);border:1px solid var(--b);border-radius:var(--rl);padding:18px 22px;margin-bottom:14px;transition:border-color .2s}
 .card-glow{background:linear-gradient(135deg,rgba(0,212,255,.07),rgba(139,92,246,.07));border-color:var(--ba);box-shadow:0 0 40px rgba(0,212,255,.08)}
@@ -86,15 +86,25 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .btn-ghost{background:var(--s);border:1px solid var(--b);color:var(--t2)}
 .btn-ghost:hover{border-color:rgba(255,255,255,.2);color:var(--t)}
 .btn-pu{background:linear-gradient(135deg,var(--pu20),var(--pu10));border:1px solid rgba(139,92,246,.4);color:var(--pu)}
+.btn-sm{padding:6px 12px;font-size:.78rem}
 
-.input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--b);border-radius:var(--r);padding:12px 16px;font-size:.9rem;color:var(--t);font-family:var(--fb);outline:none;transition:border-color .2s,box-shadow .2s}
+.input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--b);border-radius:var(--r);padding:11px 14px;font-size:.9rem;color:var(--t);font-family:var(--fb);outline:none;transition:border-color .2s,box-shadow .2s}
 .input:focus{border-color:var(--ba);box-shadow:0 0 0 3px rgba(0,212,255,.1)}
 .input::placeholder{color:var(--t3)}
 select.input{cursor:pointer}
 
 .av-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:14px}
-.av-opt{width:44px;height:44px;border-radius:50%;background:var(--s);border:2px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;transition:all .2s;margin:0 auto}
-.av-opt.sel{border-color:var(--cy);background:var(--cy10);box-shadow:0 0 14px rgba(0,212,255,.4);transform:scale(1.1)}
+.av-opt{width:42px;height:42px;border-radius:50%;background:var(--s);border:2px solid var(--b);display:flex;align-items:center;justify-content:center;font-size:1.25rem;cursor:pointer;transition:all .2s;margin:0 auto}
+.av-opt.sel{border-color:var(--cy);background:var(--cy10);box-shadow:0 0 14px rgba(0,212,255,.4);transform:scale(1.08)}
+
+/* Role Selection Cards inside Login Modal */
+.role-pick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.role-pick-card{background:var(--s);border:1px solid var(--b);border-radius:var(--r);padding:12px;cursor:pointer;transition:all .2s;text-align:left;display:flex;align-items:flex-start;gap:10px}
+.role-pick-card:hover{border-color:var(--ba);background:rgba(0,212,255,.05)}
+.role-pick-card.sel{border-color:var(--cy);background:var(--cy10);box-shadow:0 0 18px rgba(0,212,255,.18)}
+.role-pick-ico{font-size:1.45rem;line-height:1;flex-shrink:0;margin-top:2px}
+.role-pick-title{font-family:var(--fh);font-size:.88rem;font-weight:800;color:var(--t)}
+.role-pick-desc{font-size:.72rem;color:var(--t2);line-height:1.35;margin-top:2px}
 
 .ring-wrap{position:relative;flex-shrink:0}
 .ring-svg{transform:rotate(-90deg)}
@@ -209,8 +219,8 @@ select.input{cursor:pointer}
 
 .modal-overlay{position:fixed;inset:0;background:rgba(6,8,15,.88);backdrop-filter:blur(10px);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.modal-card{background:linear-gradient(135deg,rgba(13,17,23,.98),rgba(20,27,45,.98));border:1px solid rgba(0,212,255,.35);border-radius:var(--rx);padding:34px 30px;text-align:center;max-width:460px;width:100%;box-shadow:0 0 80px rgba(0,212,255,.18);animation:popIn .35s cubic-bezier(.34,1.56,.64,1);max-height:90vh;overflow-y:auto}
-@keyframes popIn{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-card{background:linear-gradient(135deg,rgba(13,17,23,.98),rgba(20,27,45,.98));border:1px solid rgba(0,212,255,.35);border-radius:var(--rx);padding:28px 26px;text-align:center;max-width:560px;width:100%;box-shadow:0 0 80px rgba(0,212,255,.18);animation:popIn .35s cubic-bezier(.34,1.56,.64,1);max-height:92vh;overflow-y:auto}
+@keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
 .modal-ico{font-size:3.5rem;margin-bottom:12px;display:block}
 .modal-title{font-family:var(--fh);font-size:1.7rem;font-weight:900;margin-bottom:6px}
 .modal-sub{font-size:.88rem;color:var(--t2);margin-bottom:20px;line-height:1.6}
@@ -237,10 +247,10 @@ select.input{cursor:pointer}
 
 @media(max-width:640px){
   .sg4,.org-kpi-grid{grid-template-columns:repeat(2,1fr)}
-  .sg2,.sg3{grid-template-columns:1fr}
+  .sg2,.sg3,.role-pick-grid{grid-template-columns:1fr}
   .badge-grid{grid-template-columns:repeat(2,1fr)}
   .content{padding:16px}
-  .topbar,.tabs{padding-left:16px;padding-right:16px}
+  .topbar,.tabs,.org-topbar{padding-left:16px;padding-right:16px}
   .gh-result-top{flex-direction:column}
 }
 </style>
@@ -251,7 +261,7 @@ select.input{cursor:pointer}
 <div id="modal-wrap"></div>
 
 <script>
-const STORAGE_KEY = "campusconnect_app_state_v2";
+const STORAGE_KEY = "campusconnect_app_state_v3";
 
 const LEVELS = [
   {name:"Rookie",      min:0,    color:"#94a3b8",badge:"🌱"},
@@ -262,6 +272,14 @@ const LEVELS = [
 ];
 const getLevel = p => [...LEVELS].reverse().find(l => p >= l.min) || LEVELS[0];
 const getNext = p => LEVELS.find(l => l.min > p);
+
+const ROLES = [
+  {id:"ambassador", ico:"🎓", title:"Student / Ambassador", desc:"Track missions, run GitHub readiness, earn XP & badges"},
+  {id:"recruiter",  ico:"👔", title:"Recruiter",            desc:"Review applicants, shortlist talent & issue job offers"},
+  {id:"org",        ico:"🏢", title:"Organization",         desc:"Manage ambassadors, approve tasks & view cohort analytics"},
+  {id:"officer",    ico:"📊", title:"Placement Officer",    desc:"Create campus drives, set eligibility & track placements"},
+  {id:"other",      ico:"🌐", title:"Someone Else",         desc:"Guest, Faculty, Mentor, or System Admin view"}
+];
 
 const AVATARS = ["🦁","🐯","🦊","🐺","🐻","🦋"];
 const COLLEGES = ["IIT Hyderabad","JNTU Hyderabad","Osmania University","BITS Pilani","VIT Vellore","NIT Warangal","IIIT Hyderabad","Amrita University","RVCE Bangalore","Manipal University","Other"];
@@ -308,13 +326,31 @@ const DEFAULT_SUBMISSIONS = [
   {id:"sub2", ambassador:"Priya Nair", isMe:false, title:"NIT Trichy GitHub Bootcamp", pts:250, status:"pending"}
 ];
 
+const DEFAULT_APPLICANTS = [
+  {id:"ap1", name:"Arjun Sharma", college:"IIT Delhi", cgpa:9.1, skills:"React, Node, Python", gh:87, status:"shortlisted"},
+  {id:"ap2", name:"Priya Nair", college:"NIT Trichy", cgpa:8.8, skills:"Java, Spring, SQL", gh:79, status:"applied"},
+  {id:"ap3", name:"Rahul Gupta", college:"BITS Pilani", cgpa:8.5, skills:"TypeScript, Next.js", gh:72, status:"applied"}
+];
+
+const DEFAULT_DRIVES = [
+  {id:"d1", company:"Microsoft", role:"Software Engineer Intern", lpa:18, minCgpa:8.0, branches:"CSE, IT, ECE", date:"2026-12-22"},
+  {id:"d2", company:"Atlassian", role:"Associate SDE", lpa:24, minCgpa:7.5, branches:"CSE, IT", date:"2027-01-10"}
+];
+
+const DEFAULT_OFFERS = [
+  {id:"o1", student:"Arjun Sharma", company:"Microsoft", role:"Software Engineer Intern", lpa:18, status:"Issued"}
+];
+
 function getDefaultState(){
   return {
-    view: "ambassador",
+    isLoggedIn: false,
+    userRole: "ambassador",
+    otherRoleLabel: "Guest / Mentor",
+    view: "ambassador", // Always defaults to Ambassador Dashboard
     tab: "dashboard",
     orgTab: "overview",
-    hasSeenWelcome: false,
     myName: "Alex Rivera",
+    myEmail: "",
     myCollege: "IIT Hyderabad",
     myAvatar: "🦁",
     myPts: 1850,
@@ -324,6 +360,9 @@ function getDefaultState(){
     tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
     dailyQuests: JSON.parse(JSON.stringify(DEFAULT_QUESTS)),
     submissions: JSON.parse(JSON.stringify(DEFAULT_SUBMISSIONS)),
+    applicants: JSON.parse(JSON.stringify(DEFAULT_APPLICANTS)),
+    drives: JSON.parse(JSON.stringify(DEFAULT_DRIVES)),
+    offers: JSON.parse(JSON.stringify(DEFAULT_OFFERS)),
     taskFilter: "All",
     ghInput: "",
     ghLoading: false,
@@ -341,7 +380,8 @@ function loadState(){
     return {
       ...getDefaultState(),
       ...parsed,
-      view: "ambassador",
+      // Keep Ambassador Dashboard as default opening view when logged in as ambassador or before login
+      view: parsed.isLoggedIn ? (parsed.userRole || "ambassador") : "ambassador",
       tab: "dashboard",
       ghLoading: false,
       ghError: ""
@@ -366,6 +406,9 @@ function setState(patch){
   render();
 }
 
+// ═══════════════════════════════════════
+//  DOM HELPERS
+// ═══════════════════════════════════════
 function el(tag,attrs,...ch){
   const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attrs||{})){
@@ -405,6 +448,9 @@ function inp(cls,opts){
   return i;
 }
 
+// ═══════════════════════════════════════
+//  TOASTS, FLOATS & AUTOMATIC PROGRESSION
+// ═══════════════════════════════════════
 function toast(msg,type="gr"){
   const wrap=document.getElementById("toast-wrap");
   const t=div("toast toast-"+type,"✦ "+msg);
@@ -496,60 +542,134 @@ function checkProgression(prevPts, notify=true){
   }
 }
 
-function showWelcomeModal(){
+// ═══════════════════════════════════════
+//  LOGIN + ROLE + WELCOME MODAL
+// ═══════════════════════════════════════
+function showLoginModal(){
   const wrap = document.getElementById("modal-wrap");
-  wrap.innerHTML = "";
-  let tempName = S.myName;
-  let tempCollege = S.myCollege;
-  let tempAvatar = S.myAvatar;
+  let tempRole = S.userRole || "ambassador";
+  let tempName = S.isLoggedIn ? S.myName : "";
+  let tempEmail = S.myEmail || "";
+  let tempCollege = S.myCollege || "IIT Hyderabad";
+  let tempAvatar = S.myAvatar || "🦁";
+  let tempOtherLabel = S.otherRoleLabel || "";
+  let formError = "";
+
+  function completeSignIn(viaGoogle=false){
+    const cleanName = tempName.trim() || (viaGoogle ? "Alex Rivera" : "");
+    const cleanEmail = tempEmail.trim() || (viaGoogle ? "alex.rivera@campus.edu" : "");
+    if(!cleanName){
+      formError = "Please enter your name (or click Continue with Google).";
+      drawModal();
+      return;
+    }
+    if(!cleanEmail){
+      formError = "Please enter your email to sign in (or click Continue with Google).";
+      drawModal();
+      return;
+    }
+    wrap.innerHTML = "";
+    const targetView = tempRole;
+    setState({
+      isLoggedIn: true,
+      userRole: tempRole,
+      view: targetView,
+      tab: "dashboard",
+      myName: cleanName,
+      myEmail: cleanEmail,
+      myCollege: tempCollege,
+      myAvatar: tempAvatar,
+      otherRoleLabel: tempOtherLabel.trim() || "Guest / Mentor"
+    });
+    const roleMeta = ROLES.find(r => r.id === tempRole);
+    toast(`Signed in as ${cleanName} (${roleMeta ? roleMeta.title : tempRole})!`,"cy");
+  }
 
   function drawModal(){
     wrap.innerHTML = "";
+    const googleSVG = `<svg width="16" height="16" viewBox="0 0 48 48" style="flex-shrink:0"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+    const googleBtn = el("button",{
+      className:"btn",
+      style:"width:100%;justify-content:center;background:#fff;color:#000;font-weight:800;margin-bottom:14px;padding:10px 14px",
+      onclick:()=>completeSignIn(true)
+    });
+    googleBtn.innerHTML = googleSVG + "<span>Continue with Google (Quick Demo Sign-In)</span>";
+
     wrap.appendChild(
       div("modal-overlay",
-        div("modal-card", {style:"text-align:left;max-width:480px;"},
-          div("fca g8 mb8",
-            span("fs-lg","🚀"),
-            div("fh fw8 fs-lg","Welcome to CampusConnect")
+        div("modal-card",{style:"text-align:left;max-width:560px"},
+          div("fb mb8",
+            div("fca g8",span("fs-lg","🚀"),div("fh fw8 fs-lg","Sign in to CampusConnect")),
+            S.isLoggedIn ? btn("btn-ghost btn-sm btn","✕",()=>wrap.innerHTML="") : null
           ),
-          div("c2 fs-sm mb14","You're starting in your Ambassador Dashboard. Customize your profile below, run a live GitHub readiness check, or switch to Organization View anytime."),
-          div("mb12",
-            div("fs-xs c2 fw7 mb4","Your Name"),
-            inp("input",{value:tempName,placeholder:"Enter your name...",onInput:e=>tempName=e.target.value})
+          div("c2 fs-sm mb12","Log in and tell us whether you're a Student, Recruiter, Organization, Placement Officer, or Someone Else."),
+
+          div("fs-xs c2 fw7 mb6","1. Select Your Role"),
+          div("role-pick-grid",
+            ...ROLES.map(r=>{
+              const card = div("role-pick-card"+(tempRole===r.id?" sel":""),
+                div("role-pick-ico",r.ico),
+                div("",div("role-pick-title",r.title),div("role-pick-desc",r.desc))
+              );
+              card.onclick=()=>{ tempRole=r.id; formError=""; drawModal(); };
+              return card;
+            })
           ),
-          div("mb12",
-            div("fs-xs c2 fw7 mb4","College / Campus"),
+
+          tempRole==="other" ? div("mb12",
+            div("fs-xs c2 fw7 mb4","Specify who you are (optional)"),
+            inp("input",{value:tempOtherLabel,placeholder:"e.g. Faculty Advisor, Alumni, Mentor, Admin...",onInput:e=>tempOtherLabel=e.target.value})
+          ) : null,
+
+          div("fs-xs c2 fw7 mb6","2. Account Login"),
+          div("sg2 mb12",
+            div("",
+              div("fs-xs c3 mb4","Full Name"),
+              inp("input",{value:tempName,placeholder:"Your name...",onInput:e=>tempName=e.target.value})
+            ),
+            div("",
+              div("fs-xs c3 mb4","Email"),
+              inp("input",{type:"email",value:tempEmail,placeholder:"you@college.edu",onInput:e=>tempEmail=e.target.value})
+            )
+          ),
+
+          tempRole==="ambassador" ? div("mb12",
+            div("fs-xs c3 mb4","Campus / College"),
             el("select",{className:"input",onchange:e=>tempCollege=e.target.value},
               ...COLLEGES.map(c=>{
-                const opt = el("option",{value:c},c);
+                const opt=el("option",{value:c},c);
                 if(c===tempCollege) opt.selected=true;
                 return opt;
               })
             )
-          ),
-          div("mb16",
-            div("fs-xs c2 fw7 mb6","Pick Avatar"),
+          ) : null,
+
+          div("mb12",
+            div("fs-xs c3 mb6","Avatar"),
             div("av-grid",...AVATARS.map(a=>{
-              const av = div("av-opt"+(tempAvatar===a?" sel":""),a);
+              const av=div("av-opt"+(tempAvatar===a?" sel":""),a);
               av.onclick=()=>{tempAvatar=a;drawModal();};
               return av;
             }))
           ),
+
+          formError ? div("fs-xs mb12",{style:"color:var(--re);font-weight:700"},formError) : null,
+
+          googleBtn,
+
           div("fb wrap g8",
-            btn("btn-ghost btn","Skip for now",()=>{
-              wrap.innerHTML="";
-              setState({hasSeenWelcome:true});
-            }),
-            btn("btn-solid btn","Launch Dashboard →",()=>{
+            btn("btn-ghost btn","Continue as Guest",()=>{
               wrap.innerHTML="";
               setState({
-                hasSeenWelcome:true,
-                myName: tempName.trim() || S.myName,
-                myCollege: tempCollege || S.myCollege,
-                myAvatar: tempAvatar
+                isLoggedIn:true,
+                userRole:tempRole,
+                view:tempRole,
+                myName: tempName.trim() || "Guest User",
+                myEmail: tempEmail.trim() || "guest@campusconnect.app",
+                otherRoleLabel: tempOtherLabel.trim() || "Guest Visitor"
               });
-              toast(`Welcome aboard, ${S.myName}!`,"cy");
-            })
+            }),
+            btn("btn-solid btn","Sign In & Enter →",()=>completeSignIn(false))
           )
         )
       )
@@ -558,6 +678,14 @@ function showWelcomeModal(){
   drawModal();
 }
 
+function logoutUser(){
+  setState({isLoggedIn:false, view:"ambassador", tab:"dashboard"});
+  showLoginModal();
+}
+
+// ═══════════════════════════════════════
+//  LIVE GITHUB READINESS ANALYZER
+// ═══════════════════════════════════════
 function scoreGH(user, repos){
   let s=0; const good=[], imp=[];
   const breakdown={profile:0,repos:0,activity:0,community:0,branding:0};
@@ -692,6 +820,9 @@ function Ring(score,size,color){
   return wrap;
 }
 
+// ═══════════════════════════════════════
+//  TOPBAR & SWITCHER
+// ═══════════════════════════════════════
 function vViewSwitcher(){
   return div("view-switcher",
     el("button",{
@@ -701,7 +832,15 @@ function vViewSwitcher(){
     el("button",{
       className:"vs-btn"+(S.view==="org"?" on-org":""),
       onclick:()=>setState({view:"org"})
-    },"🏢 Organization")
+    },"🏢 Organization"),
+    el("button",{
+      className:"vs-btn"+(S.view==="recruiter"?" on-org":""),
+      onclick:()=>setState({view:"recruiter"})
+    },"👔 Recruiter"),
+    el("button",{
+      className:"vs-btn"+(S.view==="officer"?" on-org":""),
+      onclick:()=>setState({view:"officer"})
+    },"📊 Officer")
   );
 }
 
@@ -714,7 +853,8 @@ function vTopbar(){
       div("streak-pill","🔥 "+S.myStreak+"d"),
       div("level-pill",lv.badge+" "+lv.name),
       div("pts-badge fh fw8",S.myPts.toLocaleString()+" XP"),
-      el("button",{className:"btn btn-ghost",style:"padding:5px 10px;font-size:.74rem",onclick:showWelcomeModal},"Welcome"),
+      el("button",{className:"btn btn-ghost btn-sm",onclick:showLoginModal},"Switch Role"),
+      el("button",{className:"btn btn-ghost btn-sm",onclick:logoutUser},"Log Out"),
       el("button",{className:"av-btn",onclick:()=>setState({view:"ambassador",tab:"profile"})},S.myAvatar||"🦁")
     )
   );
@@ -734,6 +874,9 @@ function vTabs(){
   ));
 }
 
+// ═══════════════════════════════════════
+//  AMBASSADOR DASHBOARD
+// ═══════════════════════════════════════
 function vDashboard(){
   const lv=getLevel(S.myPts), nx=getNext(S.myPts);
   const xpPct=nx?Math.round(((S.myPts-lv.min)/(nx.min-lv.min))*100):100;
@@ -947,20 +1090,26 @@ function vProfile(){
         div("",{style:"width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--cy),var(--pu));display:flex;align-items:center;justify-content:center;font-size:2rem"},S.myAvatar),
         div("f1",
           div("fh fw8 fs-lg",S.myName),
-          div("fs-sm c2",S.myCollege),
+          div("fs-sm c2",(S.myEmail?S.myEmail+" · ":"")+S.myCollege),
           div("level-pill mt6",{style:"display:inline-flex"},lv.badge+" "+lv.name+" · "+S.myPts.toLocaleString()+" XP")
         ),
-        btn("btn-ghost btn","Reset Demo",()=>{
-          localStorage.removeItem(STORAGE_KEY);
-          S = getDefaultState();
-          render();
-          showWelcomeModal();
-        })
+        div("fca g8",
+          btn("btn-cy btn","Switch Role / Login",showLoginModal),
+          btn("btn-ghost btn","Reset Demo",()=>{
+            localStorage.removeItem(STORAGE_KEY);
+            S = getDefaultState();
+            render();
+            showLoginModal();
+          })
+        )
       )
     )
   );
 }
 
+// ═══════════════════════════════════════
+//  ORGANIZATION VIEW
+// ═══════════════════════════════════════
 function showAddTaskModal(){
   const wrap=document.getElementById("modal-wrap");
   wrap.innerHTML="";
@@ -971,7 +1120,7 @@ function showAddTaskModal(){
       div("modal-card",{style:"text-align:left;max-width:440px"},
         div("fb mb14",
           div("fh fw8 fs-lg","➕ Publish New Mission"),
-          btn("btn-ghost btn","✕",()=>wrap.innerHTML="")
+          btn("btn-ghost btn-sm btn","✕",()=>wrap.innerHTML="")
         ),
         div("mb12",div("fs-xs c2 fw7 mb4","Title"),inp("input",{placeholder:"e.g. Host Open Source Workshop",onInput:e=>tTitle=e.target.value})),
         div("sg2 mb12",
@@ -1004,7 +1153,6 @@ function vOrg(){
   const avgGH=Math.round(cohort.reduce((s,a)=>s+a.ghScore,0)/cohort.length);
   const done=S.tasks.filter(t=>t.done).length;
   const pending=S.submissions.filter(s=>s.status==="pending");
-
   const tabs=[["overview","Overview"],["approvals","Approvals ("+pending.length+")"],["ambassadors","Cohort"],["tasks","Missions"]];
 
   let body;
@@ -1035,7 +1183,7 @@ function vOrg(){
           div("f1",div("fs-sm fw7",sub.title),div("fs-xs c2",sub.ambassador+" · +"+sub.pts+" XP")),
           sub.status==="pending"
             ? div("fca g8",
-                btn("btn-gr btn","Approve",()=>{
+                btn("btn-gr btn-sm btn","Approve",()=>{
                   const prev=S.myPts;
                   sub.status="approved";
                   if(sub.isMe){
@@ -1047,7 +1195,7 @@ function vOrg(){
                   }
                   saveState(); render();
                 }),
-                btn("btn-ghost btn","Reject",()=>{sub.status="rejected";saveState();render();})
+                btn("btn-ghost btn-sm btn","Reject",()=>{sub.status="rejected";saveState();render();})
               )
             : span(sub.status==="approved"?"cgr fw7 fs-xs":"c3 fw7 fs-xs",sub.status.toUpperCase())
         ))
@@ -1085,7 +1233,8 @@ function vOrg(){
       el("div",{className:"brand",onclick:()=>setState({view:"ambassador",tab:"dashboard"})},"Campus",el("b",{},"Connect")),
       div("topbar-r",
         vViewSwitcher(),
-        div("level-pill",{style:"border-color:var(--bap);color:var(--pu)"},"Organization Admin")
+        div("level-pill",{style:"border-color:var(--bap);color:var(--pu)"},"Organization"),
+        el("button",{className:"btn btn-ghost btn-sm",onclick:logoutUser},"Log Out")
       )
     ),
     div("tabs",...tabs.map(([k,l])=>el("button",{className:"tab"+(S.orgTab===k?" on":""),onclick:()=>setState({orgTab:k})},l))),
@@ -1093,13 +1242,163 @@ function vOrg(){
   );
 }
 
+// ═══════════════════════════════════════
+//  RECRUITER, PLACEMENT OFFICER & OTHER VIEWS
+// ═══════════════════════════════════════
+function showCreateDriveModal(){
+  const wrap=document.getElementById("modal-wrap");
+  wrap.innerHTML="";
+  let company="", role="", lpa=18, cgpa=7.5, branches="CSE, IT, ECE", date="2027-01-15";
+
+  wrap.appendChild(
+    div("modal-overlay",
+      div("modal-card",{style:"text-align:left;max-width:460px"},
+        div("fb mb14",div("fh fw8 fs-lg","🏢 Create Campus Drive"),btn("btn-ghost btn-sm btn","✕",()=>wrap.innerHTML="")),
+        div("sg2 mb12",
+          div("",div("fs-xs c2 fw7 mb4","Company"),inp("input",{placeholder:"e.g. Google",onInput:e=>company=e.target.value})),
+          div("",div("fs-xs c2 fw7 mb4","Job Role"),inp("input",{placeholder:"e.g. SDE-1",onInput:e=>role=e.target.value}))
+        ),
+        div("sg2 mb12",
+          div("",div("fs-xs c2 fw7 mb4","Package (LPA)"),inp("input",{type:"number",value:18,onInput:e=>lpa=parseFloat(e.target.value)||12})),
+          div("",div("fs-xs c2 fw7 mb4","Min CGPA"),inp("input",{type:"number",value:7.5,onInput:e=>cgpa=parseFloat(e.target.value)||7.0}))
+        ),
+        div("sg2 mb16",
+          div("",div("fs-xs c2 fw7 mb4","Branches"),inp("input",{value:"CSE, IT, ECE",onInput:e=>branches=e.target.value})),
+          div("",div("fs-xs c2 fw7 mb4","Drive Date"),inp("input",{value:"2027-01-15",onInput:e=>date=e.target.value}))
+        ),
+        div("fca g8",{style:"justify-content:flex-end"},
+          btn("btn-ghost btn","Cancel",()=>wrap.innerHTML=""),
+          btn("btn-solid btn","Save Drive",()=>{
+            if(!company.trim()||!role.trim()) return toast("Enter company and role","cy");
+            S.drives.unshift({id:"d_"+Date.now(),company:company.trim(),role:role.trim(),lpa,minCgpa:cgpa,branches,date});
+            saveState(); wrap.innerHTML="";
+            toast(`Drive created for ${company.trim()}!`,"gr"); render();
+          })
+        )
+      )
+    )
+  );
+}
+
+function vRecruiter(){
+  const shortlisted = S.applicants.filter(a=>a.status==="shortlisted").length;
+  return div("",
+    div("org-topbar",
+      el("div",{className:"brand",onclick:()=>setState({view:"ambassador",tab:"dashboard"})},"Campus",el("b",{},"Connect")),
+      div("topbar-r",
+        vViewSwitcher(),
+        div("level-pill",{style:"border-color:var(--go20);color:var(--go)"},"👔 Recruiter"),
+        el("button",{className:"btn btn-ghost btn-sm",onclick:logoutUser},"Log Out")
+      )
+    ),
+    div("content",
+      div("card card-glow mb14",
+        div("fh fw8 fs-lg mb4","Welcome, "+S.myName+" 👔"),
+        div("c2 fs-sm mb12","Review student applicants, shortlist top GitHub talent, and issue offers."),
+        div("sg3",
+          ...[
+            {l:"Applicants",v:S.applicants.length,c:"var(--cy)"},
+            {l:"Shortlisted",v:shortlisted,c:"var(--go)"},
+            {l:"Offers Issued",v:S.offers.length,c:"var(--gr)"}
+          ].map(k=>{const c=div("sc");c.innerHTML=`<div class="sc-n fw8" style="color:${k.c}">${k.v}</div><div class="sc-l">${k.l}</div>`;return c;})
+        )
+      ),
+      div("card mb14",
+        div("card-label","Candidate Pipeline"),
+        ...S.applicants.map(ap=>div("fca g12",{style:"padding:12px 0;border-bottom:1px solid var(--b);flex-wrap:wrap"},
+          div("f1",
+            div("fs-sm fw7",ap.name+" · ",span("ccy",ap.college)),
+            div("fs-xs c2","CGPA: "+ap.cgpa+" · Skills: "+ap.skills+" · GitHub Score: "+ap.gh+"/100")
+          ),
+          div("fca g8",
+            ap.status==="applied"
+              ? btn("btn-cy btn-sm btn","Shortlist",()=>{ap.status="shortlisted";saveState();toast(`${ap.name} shortlisted!`,"cy");render();})
+              : span("cgo fw7 fs-xs",ap.status.toUpperCase()),
+            ap.status!=="offered"
+              ? btn("btn-gr btn-sm btn","Issue Offer",()=>{
+                  ap.status="offered";
+                  S.offers.unshift({id:"o_"+Date.now(),student:ap.name,company:"Tech Partner",role:"SDE",lpa:20,status:"Issued"});
+                  saveState(); toast(`Offer issued to ${ap.name}!`,"gr"); render();
+                })
+              : null
+          )
+        ))
+      )
+    )
+  );
+}
+
+function vOfficer(){
+  return div("",
+    div("org-topbar",
+      el("div",{className:"brand",onclick:()=>setState({view:"ambassador",tab:"dashboard"})},"Campus",el("b",{},"Connect")),
+      div("topbar-r",
+        vViewSwitcher(),
+        div("level-pill",{style:"border-color:var(--gr20);color:var(--gr)"},"📊 Placement Officer"),
+        el("button",{className:"btn btn-ghost btn-sm",onclick:logoutUser},"Log Out")
+      )
+    ),
+    div("content",
+      div("card card-glow mb14",
+        div("fb wrap g8",
+          div("",div("fh fw8 fs-lg mb4","Placement Officer Hub 📊"),div("c2 fs-sm","Manage campus recruitment drives, eligibility, and offer records.")),
+          btn("btn-solid btn","➕ Create Drive",showCreateDriveModal)
+        )
+      ),
+      div("card mb14",
+        div("card-label","Active Recruitment Drives ("+S.drives.length+")"),
+        ...S.drives.map(d=>div("fb wrap g8",{style:"padding:11px 0;border-bottom:1px solid var(--b)"},
+          div("",div("fw7 fs-sm",d.company+" — "+d.role),div("fs-xs c2","Min CGPA: "+d.minCgpa+" · Branches: "+d.branches+" · Date: "+d.date)),
+          div("fh fw8 ccy","₹"+d.lpa+" LPA")
+        ))
+      ),
+      div("card",
+        div("card-label","Issued Offers ("+S.offers.length+")"),
+        ...S.offers.map(o=>div("fb wrap g8",{style:"padding:10px 0;border-bottom:1px solid var(--b)"},
+          div("",div("fw7 fs-sm",o.student),div("fs-xs c2",o.company+" · "+o.role)),
+          span("cgr fw7 fs-sm","₹"+o.lpa+" LPA ("+o.status+")")
+        ))
+      )
+    )
+  );
+}
+
+function vOther(){
+  return div("",
+    div("org-topbar",
+      el("div",{className:"brand",onclick:()=>setState({view:"ambassador",tab:"dashboard"})},"Campus",el("b",{},"Connect")),
+      div("topbar-r",
+        vViewSwitcher(),
+        div("level-pill","🌐 "+S.otherRoleLabel),
+        el("button",{className:"btn btn-ghost btn-sm",onclick:logoutUser},"Log Out")
+      )
+    ),
+    div("content",
+      div("card card-glow",
+        div("fh fw8 fs-lg mb6","Welcome, "+S.myName+" ("+S.otherRoleLabel+") 👋"),
+        div("c2 fs-sm mb16","You're signed in as "+S.otherRoleLabel+". Jump into any CampusConnect workspace below or switch roles anytime."),
+        div("fca g8 wrap",
+          btn("btn-solid btn","🎓 Open Ambassador Dashboard",()=>setState({view:"ambassador"})),
+          btn("btn-pu btn","🏢 Open Organization View",()=>setState({view:"org"})),
+          btn("btn-cy btn","👔 Open Recruiter View",()=>setState({view:"recruiter"})),
+          btn("btn-gr btn","📊 Open Placement Officer View",()=>setState({view:"officer"}))
+        )
+      )
+    )
+  );
+}
+
+// ═══════════════════════════════════════
+//  MAIN RENDER
+// ═══════════════════════════════════════
 function render(){
   const app=document.getElementById("app");
   app.innerHTML="";
-  if(S.view==="org"){
-    app.appendChild(vOrg());
-    return;
-  }
+  if(S.view==="org"){ app.appendChild(vOrg()); return; }
+  if(S.view==="recruiter"){ app.appendChild(vRecruiter()); return; }
+  if(S.view==="officer"){ app.appendChild(vOfficer()); return; }
+  if(S.view==="other"){ app.appendChild(vOther()); return; }
+
   const wrap=div("");
   wrap.appendChild(vTopbar());
   wrap.appendChild(vTabs());
@@ -1115,8 +1414,8 @@ function render(){
 try {
   checkProgression(S.myPts, false);
   render();
-  if(!S.hasSeenWelcome){
-    showWelcomeModal();
+  if(!S.isLoggedIn){
+    showLoginModal();
   }
 } catch (err) {
   document.getElementById("app").innerHTML = `<div style="padding:32px;color:#f87171;font-family:monospace;">App Error: ${err.message}</div>`;
