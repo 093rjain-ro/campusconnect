@@ -31,7 +31,6 @@ body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(
 .brand b{background:linear-gradient(135deg,var(--cy),var(--pu));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .topbar-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 
-/* View Switcher */
 .view-switcher{display:inline-flex;background:var(--s);border:1px solid var(--b);border-radius:999px;padding:3px;gap:3px}
 .vs-btn{border:none;background:transparent;color:var(--t2);padding:5px 12px;border-radius:999px;font-family:var(--fb);font-size:.76rem;font-weight:700;cursor:pointer;transition:all .2s}
 .vs-btn.on{background:linear-gradient(135deg,var(--cy),var(--pu));color:#000}
@@ -311,7 +310,7 @@ const DEFAULT_SUBMISSIONS = [
 
 function getDefaultState(){
   return {
-    view: "ambassador", // Always defaults to Ambassador Dashboard
+    view: "ambassador",
     tab: "dashboard",
     orgTab: "overview",
     hasSeenWelcome: false,
@@ -342,7 +341,6 @@ function loadState(){
     return {
       ...getDefaultState(),
       ...parsed,
-      // Always start on Ambassador Dashboard view
       view: "ambassador",
       tab: "dashboard",
       ghLoading: false,
@@ -368,9 +366,6 @@ function setState(patch){
   render();
 }
 
-// ═══════════════════════════════════════
-//  DOM HELPERS
-// ═══════════════════════════════════════
 function el(tag,attrs,...ch){
   const e=document.createElement(tag);
   for(const[k,v]of Object.entries(attrs||{})){
@@ -393,7 +388,7 @@ function _process(cls, ch) {
     else children.push(c);
   }
   return {attrs, children};
-} btn("btn-ghost btn",{style:"padding:5px 10px;font-size:.74rem"},"Welcome",showWelcomeModal),
+}
 function div(cls,...ch){ const p=_process(cls,ch); return el("div",p.attrs,...p.children); }
 function span(cls,...ch){ const p=_process(cls,ch); return el("span",p.attrs,...p.children); }
 function btn(cls,label,onClick,disabled){
@@ -410,9 +405,6 @@ function inp(cls,opts){
   return i;
 }
 
-// ═══════════════════════════════════════
-//  NOTIFICATIONS & AUTOMATIC PROGRESSION
-// ═══════════════════════════════════════
 function toast(msg,type="gr"){
   const wrap=document.getElementById("toast-wrap");
   const t=div("toast toast-"+type,"✦ "+msg);
@@ -481,7 +473,6 @@ function checkProgression(prevPts, notify=true){
       newlyUnlocked.push(b);
     }
   }
-  // Re-check legend if bonus XP pushed over 5000
   if(!earnedSet.has("legend") && S.myPts >= 5000){
     const leg = BADGES_CATALOG.find(b=>b.id==="legend");
     earnedSet.add("legend");
@@ -505,9 +496,6 @@ function checkProgression(prevPts, notify=true){
   }
 }
 
-// ═══════════════════════════════════════
-//  FIRST-TIME USER WELCOME MODAL
-// ═══════════════════════════════════════
 function showWelcomeModal(){
   const wrap = document.getElementById("modal-wrap");
   wrap.innerHTML = "";
@@ -570,14 +558,10 @@ function showWelcomeModal(){
   drawModal();
 }
 
-// ═══════════════════════════════════════
-//  LIVE GITHUB READINESS ANALYZER
-// ═══════════════════════════════════════
 function scoreGH(user, repos){
   let s=0; const good=[], imp=[];
   const breakdown={profile:0,repos:0,activity:0,community:0,branding:0};
 
-  // Profile (25)
   let p=0;
   if(user.bio){p+=10;good.push("Compelling bio — great first impression")} else imp.push("Add a bio — it's the first thing recruiters read");
   if(user.avatar_url && !user.avatar_url.includes("gravatar")){p+=5;good.push("Real profile photo set")} else imp.push("Upload a profile photo");
@@ -586,7 +570,6 @@ function scoreGH(user, repos){
   if(user.hireable){p+=2;good.push("Marked open to opportunities")}
   breakdown.profile=p; s+=p;
 
-  // Repos (25)
   let rv=0;
   rv+=Math.min(Math.round((user.public_repos/25)*12),12);
   const stars=Array.isArray(repos)?repos.reduce((acc,r)=>acc+(r.stargazers_count||0),0):0;
@@ -600,21 +583,18 @@ function scoreGH(user, repos){
   if(Array.isArray(repos) && withDesc < repos.length*0.5) imp.push("Add clear descriptions to your repositories");
   breakdown.repos=rv; s+=rv;
 
-  // Activity (20)
   const recent=Array.isArray(repos)?repos.filter(r=>(Date.now()-new Date(r.updated_at))/86400000<90).length:0;
   const av=Math.min(recent*4,20);
   if(recent===0) imp.push("No recent pushes in the last 90 days");
   else good.push(`${recent} repos updated in the last 3 months`);
   breakdown.activity=av; s+=av;
 
-  // Community (15)
   let cv=Math.min(Math.round((user.followers||0)/4),12);
   if(user.following>0) cv+=3;
   if(user.followers<10) imp.push("Grow your GitHub network & collaborate in open source");
   else good.push(`${user.followers} followers — strong community reach`);
   breakdown.community=cv; s+=cv;
 
-  // Branding (15)
   let bv=0;
   if(Array.isArray(repos) && repos.some(r=>r.name.toLowerCase()===(user.login||"").toLowerCase())){
     bv+=6; good.push("Profile README configured");
@@ -652,7 +632,6 @@ async function analyzeGitHub(){
     S.ghResult = result;
     S.aiText = `${user.name||user.login} scored ${result.score}/100 with ${user.public_repos} public repositories (${result.stars} stars) and ${result.langs.length ? "experience in " + result.langs.join(", ") : "diverse projects"}. ${result.score >= 70 ? "This profile meets technical ambassador readiness standards—pin your top 3 projects with demo links to maximize recruiter impact." : "Focus on adding project descriptions, a profile README, and consistent commits over the next 30 days to cross the 70+ readiness threshold."}`;
 
-    // Also auto-complete the GitHub daily quest if pending
     const ghQuest = S.dailyQuests.find(q => q.action === "github" && !q.done);
     if(ghQuest){
       ghQuest.done = true;
@@ -670,9 +649,6 @@ async function analyzeGitHub(){
   }
 }
 
-// ═══════════════════════════════════════
-//  ACTIONS
-// ═══════════════════════════════════════
 function completeTask(id, e){
   const t = S.tasks.find(x => x.id === id);
   if(!t || t.done) return;
@@ -700,9 +676,6 @@ function completeQuest(id, action, e){
   else render();
 }
 
-// ═══════════════════════════════════════
-//  RING & NAVIGATION
-// ═══════════════════════════════════════
 function Ring(score,size,color){
   const R=size/2-8, C=2*Math.PI*R;
   const pct=Math.min(score,100)/100;
@@ -741,7 +714,7 @@ function vTopbar(){
       div("streak-pill","🔥 "+S.myStreak+"d"),
       div("level-pill",lv.badge+" "+lv.name),
       div("pts-badge fh fw8",S.myPts.toLocaleString()+" XP"),
-      btn("btn-ghost btn",{style:"padding:5px 10px;font-size:.74rem"},"Welcome",showWelcomeModal),
+      el("button",{className:"btn btn-ghost",style:"padding:5px 10px;font-size:.74rem",onclick:showWelcomeModal},"Welcome"),
       el("button",{className:"av-btn",onclick:()=>setState({view:"ambassador",tab:"profile"})},S.myAvatar||"🦁")
     )
   );
@@ -761,9 +734,6 @@ function vTabs(){
   ));
 }
 
-// ═══════════════════════════════════════
-//  AMBASSADOR VIEWS
-// ═══════════════════════════════════════
 function vDashboard(){
   const lv=getLevel(S.myPts), nx=getNext(S.myPts);
   const xpPct=nx?Math.round(((S.myPts-lv.min)/(nx.min-lv.min))*100):100;
@@ -991,9 +961,6 @@ function vProfile(){
   );
 }
 
-// ═══════════════════════════════════════
-//  ORGANIZATION VIEW
-// ═══════════════════════════════════════
 function showAddTaskModal(){
   const wrap=document.getElementById("modal-wrap");
   wrap.innerHTML="";
@@ -1053,7 +1020,7 @@ function vOrg(){
       ),
       div("card",
         div("card-label","Top Cohort Performers"),
-        ...cohort.slice(0,4).map((a,i)=>div("fca g12",{style:"padding:10px 0;border-bottom:1px solid var(--b)"},
+        ...cohort.slice(0,4).map(a=>div("fca g12",{style:"padding:10px 0;border-bottom:1px solid var(--b)"},
           div("lb-av",{style:"background:"+a.av},a.initials),
           div("f1",div("fs-sm fw7",a.name),div("fs-xs c2",a.college)),
           div("",{style:"text-align:right"},div("fh fw8 ccy fs-sm",a.pts.toLocaleString()+" XP"),div("fs-xs c2","GH: "+(a.ghScore||"—")+"/100"))
@@ -1126,9 +1093,6 @@ function vOrg(){
   );
 }
 
-// ═══════════════════════════════════════
-//  MAIN RENDER
-// ═══════════════════════════════════════
 function render(){
   const app=document.getElementById("app");
   app.innerHTML="";
@@ -1148,10 +1112,14 @@ function render(){
   app.appendChild(wrap);
 }
 
-checkProgression(S.myPts, false);
-render();
-if(!S.hasSeenWelcome){
-  showWelcomeModal();
+try {
+  checkProgression(S.myPts, false);
+  render();
+  if(!S.hasSeenWelcome){
+    showWelcomeModal();
+  }
+} catch (err) {
+  document.getElementById("app").innerHTML = `<div style="padding:32px;color:#f87171;font-family:monospace;">App Error: ${err.message}</div>`;
 }
 </script>
 </body>
